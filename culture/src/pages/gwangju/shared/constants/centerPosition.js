@@ -1,0 +1,9 @@
+const { naver } = window;
+export const BIENNALE_CENTER_POSITION = new naver.maps.LatLng(35.18236, 126.889103);
+export const PAVILION_CENTER_POSITION = new naver.maps.LatLng(35.1517447, 126.9169288);
+export const YANGNIM_CENTER_POSITION = new naver.maps.LatLng(35.1395201, 126.9139487);
+export const AFRICA_CENTER_POSITION = new naver.maps.LatLng(35.1777502, 126.8811251);
+export const OCEANIA_CENTER_POSITION = new naver.maps.LatLng(35.151149, 126.9253738);
+export const EUROPE_CENTER_POSITION = new naver.maps.LatLng(35.1401648, 126.9163098);
+export const ASIA_CENTER_POSITION = new naver.maps.LatLng(35.1493177, 126.9199268);
+export const AMERICA_CENTER_POSITION = new naver.maps.LatLng(35.1459091, 126.9175499);

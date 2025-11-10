@@ -1,0 +1,25 @@
+{
+  "MESSAGE": {
+    "EXIT_MODAL_TEXT1": "AR을 종료하고",
+    "EXIT_MODAL_TEXT2": "메인 페이지로 이동합니다.",
+    "PHOTO_EXIT_MODAL_TEXT1": "AR포토를 종료하고",
+    "PHOTO_EXIT_MODAL_TEXT2": "메인 페이지로 이동합니다.",
+    "LOADING": "AR 준비중"
+  },
+  "BUTTON": {
+    "EXIT": "나가기",
+    "CANCEL": "취소",
+    "BACK": "뒤로",
+    "SAVE": "저장",
+    "SHARE": "공유"
+  },
+  "PHOTO": {
+    "TIMER": "타이머",
+    "BEAUTY": "뷰티",
+    "BACKGROUND": "배경",
+    "EFFECT": "효과",
+    "CHARACTER": "캐릭터",
+    "FILTER": "필터",
+    "STICKER": "스티커"
+  }
+}

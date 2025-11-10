@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <meta http-equiv="CACHE-CONTROL" content="NO-CACHE">
+    <meta http-equiv="PRAGMA" content="NO-CACHE">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>AD Reporting</title>
+    <link rel="shortcut icon" href="/resources/img/favicon.ico?timestamp=20250114_163222">
+    <!-- build:css(./) /resources/css/adreport.style.min.css -->
+    <link data="a" rel="stylesheet" href="/resources/css/ad_reporting.css?timestamp=20250114_163222">
+    <!-- endbuild -->
+    <link data="a" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/6.5.1/swiper-bundle.min.css">
+
+</head>
+<body>
+<div class="spinner"><img src='../resources/img/spinner.gif'></div>
+<div class="wrap">
+	<div class="container">
+		<!-- header 영역  -->
+		<header>
+			<span class="logo">SK Planet</span>
+			<div class="txt"><span id="headerMarketingTitle"></span></div>
+		</header>
+		<!-- //header 영역 -->
+
+		<section>
+			<!-- 최근 집행광고 summary -->
+			<!-- //최근 집행광고 summary -->
+
+			<!-- 상단 메뉴 -->
+			<!--<div class="menu">-->
+			<!--</div>-->
+			<!-- // 상단 메뉴 -->
+
+            <div id="display-area">
+
+            </div>
+
+			<!-- 광고 타겟고객 추출 -->
+			<div class="target" style="display: none;">
+			</div>
+			<!-- //광고 타겟고객 추출 -->
+
+
+			<!-- 모바일 마케팅 소개 -->
+			<div class="introduction" style="display: none;">
+				<div class="introduction_top">
+					<span class="title">
+						<em>최적의 모바일<br>
+						마케팅</em>을 소개합니다.
+					</span>
+
+					<p class="txt">
+                        SK플래닛에서 제공하는 다양한 마케팅 솔루션을 경험해 보세요
+                        <!--
+						SK플래닛은 다양한 오프라인 기반 광고주를<br>
+						대상으로 모바일 마케팅 분석을 해드립니다.-->
+					</p>
+				</div>
+				<div class="banner_list">
+					<div class="banner">
+						<a href="https://event.okcashbag.com/ld/ld.jsp?linkurl=ocbt://com.skmc.okcashbag.home_google/detail/event?url=https://event.okcashbag.com/event/dts/smb/blockEventMain.mocb"><img src="https://dt-static.syrup.co.kr/img_smb/ocb_banner_1.png" alt=""></a>
+					</div>
+					<div class="banner">
+						<a href="https://www.syrup.co.kr/download?ue_no=24710"><img src="https://dt-static.syrup.co.kr/img_smb/syrup_banner_1.png" alt=""></a>
+					</div>
+				</div>
+			</div>
+			<!-- //모바일 마케팅 소개 -->
+
+			<!-- 공유하기 -->
+			<!--
+			<div class="share">
+				<div class="share_wrap">
+				<dl>
+					<dt>공유해보세요.</dt>
+					<dd>
+						<ul class="sns-list">
+							<li class="katalk"><a href="#none"><img src="../img/ico_share_kakao.png" alt="카카오톡"></a></li>
+							<li class="sms"><a href="#none"><img src="../img/ico_share_sms.png" alt="SMS 문자"></a></li>
+						</ul>
+					</dd>
+				</dl>
+				</div>
+			</div>
+			-->
+			<!-- //공유하기 -->
+				
+			<!-- footer -->
+			<div class="footer">
+				<div class="ft_top"><span class="txt">SK플래닛(주) 사업자 정보</span></div>
+				<div class="ft_bottom">
+					SK플래닛(주) 대표이사 유재욱<br>
+					사업자 등록 번호  104 - 86 - 36968<br>
+					통신판매업 신고번호  2014 - 경기성남 - 0036<br>
+					대표전화  02-6119-0114<br>
+					경기도 성남시 분당구 판교로 264 더 플래닛
+
+					<div class="ft_content">
+						<ul>
+							<li><a href="//sodar.syrup.co.kr/terms-logout.html" target="_blank">서비스 이용약관</a></li>
+							<li><a href="//sodar.syrup.co.kr/privacy-logout.html" class="strong" target="_blank">개인정보 처리방침</a></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+			<!-- //footer -->
+
+			<!-- top -->
+			<div class="goto_top">
+				 <a href="#">위로가기</a>
+			</div>
+			<!-- //top -->
+		</section>
+	</div>
+</div>
+
+
+<script id="dailyStatTemplate" type="text/x-handlebars-template">
+    <details open>
+        <summary><span>일별 실적 보기</span></summary>
+        <div class="info_summary">
+            <div class="detail">
+                <table>
+                    <colgroup>
+                        {{#ifvalue contractInfo.channelType value='OP'}}
+                        <col width="35%">
+                        <col width="27%">
+                        <col width="24%">
+                        <col width="24%">
+                        <col width="24%">
+                        {{/ifvalue}}
+                        {{#ifvalue contractInfo.channelType value='BLE'}}
+                        <col width="40%">
+                        <col width="35%">
+                        <col width="25%">
+                        {{/ifvalue}}
+                        {{#ifvalue contractInfo.channelType value='SP'}}
+                        <col width="35%">
+                        <col width="27%">
+                        <col width="24%">
+                        <col width="24%">
+                        {{/ifvalue}}
+                        {{#ifvalue contractInfo.channelType value='DFP'}}
+                        <col width="40%">
+                        <col width="35%">
+                        <col width="25%">
+                        {{/ifvalue}}
+                        <!--<col width="14%">-->
+                    </colgroup>
+                    <thead>
+                    <tr>
+                        <th>일자</th>
+                        {{#ifvalue contractInfo.channelType value='OP'}}
+                        <th>발송</th>
+                        <th>수신</th>
+                        <th>확인</th>
+                        <th>버튼</th>
+                        {{/ifvalue}}
+                        {{#ifvalue contractInfo.channelType value='BLE'}}
+                        <th>PUSH 발송</th>
+                        <th>고객확인수</th>
+                        {{/ifvalue}}
+                        {{#ifvalue contractInfo.channelType value='SP'}}
+                        <th>발송</th>
+                        <th>수신</th>
+                        <th>확인</th>
+                        {{/ifvalue}}
+                        {{#ifvalue contractInfo.channelType value='DFP'}}
+                        <th>노출</th>
+                        <th>확인</th>
+                        {{/ifvalue}}
+                        <!--<th>CTR</th>-->
+                    </tr>
+                    </thead>
+                    <tbody class="dailyStatRowArea" data-page="{{dayStats.page}}" data-size="{{dayStats.size}}" data-total-cnt="{{dayStats.totalCnt}}" data-channel-type="{{contractInfo.channelType}}" data-marketing-id="{{contractInfo.marketingId}}">
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </details>
+</script>
+
+<script id="dailyStatRowTemplate" type="text/x-handlebars-template">
+
+    {{#each list}}
+    <tr class="dailyStatRow">
+        <td><span class="date">{{yyyymmdd date}}</span></td>
+        {{#ifvalue ../channelType value='OP'}}
+        <td>{{comma sendCount}}</td>
+        <td>{{comma receiveCount}}</td>
+        <td>{{comma checkCount}}</td>
+        <td>{{comma buttonCount}}</td>
+        {{/ifvalue}}
+        {{#ifvalue ../channelType value='BLE'}}
+        <td>{{comma receiveCount}}</td>
+        <td>{{comma checkCount}}</td>
+        {{/ifvalue}}
+        {{#ifvalue ../channelType value='SP'}}
+        <td>{{comma sendCount}}</td>
+        <td>{{comma receiveCount}}</td>
+        <td>{{comma checkCount}}</td>
+        {{/ifvalue}}
+        {{#ifvalue ../channelType value='DFP'}}
+        <td>{{comma displayCount}}</td>
+        <td>{{comma checkCount}}</td>
+        {{/ifvalue}}
+        <!--<td>{{ctr}}<span class="percent">%</span></td>-->
+    </tr>
+    {{/each}}
+    <tr class="dailyMore">
+        <td colspan="6">
+            <div class="more">
+                <a href="#" class="dailyMoreClick"><span>일별 실적 더보기</span></a>
+            </div>
+        </td>
+    </tr>
+</script>
+<script id="imgPopupTemplate" type="text/x-handlebars-template">
+    <!--  이미지 팝업 -->
+    <div class="popup"><!-- 활성화시 on class 추가 -->
+        <a href="javascript:void(0)" class="popup_close">닫기</a>
+        <div class="popup_wrap swiper-container">
+            <div class="swiper-wrapper">
+                {{#each list}}
+                <div class="swiper-slide">
+                    {{#ifvalue ../channelType value='OP'}}
+                    <img src="{{this}}" onerror="this.src='https://dt-static.syrup.co.kr/img_smb/img-mobilead-default@3x.png'">
+                    {{/ifvalue}}
+                    {{#ifvalue ../channelType value='BLE'}}
+                    <img src="{{this}}" onerror="this.src='https://dt-static.syrup.co.kr/img_smb/img-locationad-default@3x.png'">
+                    {{/ifvalue}}
+                    {{#ifvalue ../channelType value='SP'}}
+                    <img src="{{this}}" onerror="this.src='https://dt-static.syrup.co.kr/img_smb/img-pushad-default@3x.png'">
+                    {{/ifvalue}}
+                    {{#ifvalue ../channelType value='DFP'}}
+                    <img src="{{this}}" onerror="this.src='https://dt-static.syrup.co.kr/img_smb/img-d-aad-default@3x.png'">
+                    {{/ifvalue}}
+                </div>
+                {{/each}}
+            </div>
+            <div class="swiper-pagination popup_pagination"></div>
+        </div>
+    </div>
+</script>
+
+<script id="monthStatTemplate" type="text/x-handlebars-template">
+    <!-- 6개월 실적 -->
+    <div class="record_wrap">
+        <div class="record_wrap_top">
+            <p>
+                <em>최근 6개월</em> 고객님의<br>
+                <span>
+                    {{#ifvalue contractInfo.channelType value='OP'}}모바일전단{{/ifvalue}}
+                    {{#ifvalue contractInfo.channelType value='BLE'}}위치광고{{/ifvalue}}
+                    {{#ifvalue contractInfo.channelType value='SP'}}푸시광고{{/ifvalue}}
+                    {{#ifvalue contractInfo.channelType value='DFP'}}배너광고{{/ifvalue}}
+                </span> 실적이에요.
+            </p>
+        </div>
+        <div class="record monthStatRowArea" data-page="{{dayStats.page}}" data-size="{{dayStats.size}}" data-total-cnt="{{dayStats.totalCnt}}" data-channel-type="{{contractInfo.channelType}}" data-marketing-id="{{contractInfo.marketingId}}"
+        data-cont-plc-name="{{contractInfo.contPlcName}}">
+
+        </div>
+    </div>
+    <!-- // 6개월 실적 -->
+</script>
+
+<script id="monthStatRowTemplate" type="text/x-handlebars-template">
+    <!-- 월별 실적 -->
+    {{#each list}}
+    <div class="info_summary monthStatRow">
+        <div class="info_top">
+            <span class="period">{{yymmddHan date}}</span>
+            <span class="txt"><em>{{adreportMarketingTitle}}</em></span>
+        </div>
+        <table>
+            <colgroup>
+                {{#ifvalue ../channelType value='OP'}}
+                <col width="22%">
+                <col width="22%">
+                <col width="22%">
+                <col width="21%">
+                {{/ifvalue}}
+                {{#ifvalue ../channelType value='BLE'}}
+                <col width="22%">
+                <col width="21%">
+                {{/ifvalue}}
+                {{#ifvalue ../channelType value='SP'}}
+                <col width="22%">
+                <col width="22%">
+                <col width="21%">
+                {{/ifvalue}}
+                {{#ifvalue ../channelType value='DFP'}}
+                <col width="22%">
+                <col width="21%">
+                {{/ifvalue}}
+                <col width="13%">
+            </colgroup>
+            <thead>
+            <tr>
+                {{#ifvalue ../channelType value='OP'}}
+                <th>발송</th>
+                <th>수신</th>
+                <th>확인</th>
+                <th>버튼</th>
+                {{/ifvalue}}
+                {{#ifvalue ../channelType value='BLE'}}
+                <th>PUSH 발송</th>
+                <th>고객확인수</th>
+                {{/ifvalue}}
+                {{#ifvalue ../channelType value='SP'}}
+                <th>발송</th>
+                <th>수신</th>
+                <th>확인</th>
+                {{/ifvalue}}
+                {{#ifvalue ../channelType value='DFP'}}
+                <th>노출</th>
+                <th>확인</th>
+                {{/ifvalue}}
+                <th>CTR</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                {{#ifvalue ../channelType value='OP'}}
+                <td>{{comma sendCount}}</td>
+                <td>{{comma receiveCount}}</td>
+                <td>{{comma checkCount}}</td>
+                <td>{{comma buttonCount}}</td>
+                {{/ifvalue}}
+                {{#ifvalue ../channelType value='BLE'}}
+                <td>{{comma receiveCount}}</td>
+                <td>{{comma checkCount}}</td>
+                {{/ifvalue}}
+                {{#ifvalue ../channelType value='SP'}}
+                <td>{{comma sendCount}}</td>
+                <td>{{comma receiveCount}}</td>
+                <td>{{comma checkCount}}</td>
+                {{/ifvalue}}
+                {{#ifvalue ../channelType value='DFP'}}
+                <td>{{comma displayCount}}</td>
+                <td>{{comma checkCount}}</td>
+                {{/ifvalue}}
+                <td>{{ctr}}<span class="percent">%</span></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    {{/each}}
+    <!-- // 월별 실적  -->
+    <div class="more monthMore">
+        <a href="#" class="monthMoreClick"><span>더보기</span></a>
+    </div>
+</script><script id="noDataTemplate" type="text/x-handlebars-template">
+    <div class="leaflet mobile">
+        <div class="leaflet_report">
+            <span class="title">{{channelName}} 리포트</span>
+        </div>
+        <div class="no_report">
+            <div>
+                <span>
+                    최근 3개월 내 이용한<br>
+                    <em>{{channelName}}{{#ifvalue channelType value="OP"}}이{{else}}가{{/ifvalue}} 없습니다</em>
+                </span>
+                <p>
+                    {{channelTitle}}
+                </p>
+            </div>
+        </div>
+
+        <details>
+            <summary><span>광고 집행 신청하기</span></summary>
+
+            <div class="input_form">
+                <span class="title">{{channelName}}{{#ifvalue channelType value="OP"}}을{{else}}를{{/ifvalue}} 신청하세요</span>
+                <div lass="input_form_wrap">
+                    <form>
+                        <fieldset>
+                            <div class="info_form">
+                                <ul>
+                                    <li class="on"><!-- 기본 입력 li에 on class 추가 -->
+                                        <span class="input_title">상호</span>
+                                        <div class="input_wrap">
+                                            <input type="text" class="contents_input" value="{{contPlcName}}" readonly>
+                                        </div>
+                                    </li>
+                                    <li class="on"><!-- 기본 입력 li에 on class 추가 -->
+                                        <span class="input_title">신청일</span>
+                                        <div class="input_wrap">
+                                            <input type="text" class="contents_input" value="{{yyyymmddHan applyDate}}" readonly>
+                                        </div>
+                                    </li>
+                                </ul>
+                                <div class="btn adApplyNodataBtn"
+                                     data-channeltype="{{channelType}}"
+                                >
+                                    <button>신청하기</button>
+                                </div>
+                                <div class="done" style="display:none">
+                                    <p>
+                                        <em>요청되었습니다.</em><br>
+                                        담당자가 직접 연락드릴예정입니다.
+                                    </p>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </form>
+                </div>
+            </div>
+        </details>
+    </div>
+</script>
+
+
+
+<script id="sumStatTemplate" type="text/x-handlebars-template">
+    <div class="info_summary_color">
+        <div class="info_top">
+            <span class="period">{{yymmddHan contractInfo.realServiceEndDate}}</span>
+            <span class="txt"><em>{{contractInfo.adreportMarketingTitle}}</em></span>
+
+        </div>
+        <table>
+            <colgroup>
+                {{#ifvalue contractInfo.channelType value='OP'}}
+                <col width="29%">
+                <col width="29%">
+                <col width="29%">
+                <col width="13%">
+                {{/ifvalue}}
+                {{#ifvalue contractInfo.channelType value='BLE'}}
+                <col width="29%">
+                <col width="13%">
+                {{/ifvalue}}
+                {{#ifvalue contractInfo.channelType value='SP'}}
+                <col width="29%">
+                <col width="29%">
+                <col width="13%">
+                {{/ifvalue}}
+                {{#ifvalue contractInfo.channelType value='DFP'}}
+                <col width="29%">
+                <col width="13%">
+                {{/ifvalue}}
+            </colgroup>
+            <thead>
+            <tr>
+                {{#ifvalue contractInfo.channelType value='OP'}}
+                <th>발송</th>
+                <th>수신</th>
+                <th>확인</th>
+                <th>버튼</th>
+                {{/ifvalue}}
+                {{#ifvalue contractInfo.channelType value='BLE'}}
+                <th>PUSH 발송</th>
+                <th>고객확인수</th>
+                {{/ifvalue}}
+                {{#ifvalue contractInfo.channelType value='SP'}}
+                <th>발송</th>
+                <th>수신</th>
+                <th>확인</th>
+                {{/ifvalue}}
+                {{#ifvalue contractInfo.channelType value='DFP'}}
+                <th>노출</th>
+                <th>확인</th>
+                {{/ifvalue}}
+
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                {{#ifvalue contractInfo.channelType value='OP'}}
+                <td>{{comma sumStats.sendCount}}</td>
+                <td>{{comma sumStats.receiveCount}}</td>
+                <td>{{comma sumStats.checkCount}}</td>
+                <td>{{comma sumStats.buttonCount}}</td>
+                {{/ifvalue}}
+                {{#ifvalue contractInfo.channelType value='BLE'}}
+                <td>{{comma sumStats.receiveCount}}</td>
+                <td>{{comma sumStats.checkCount}}</td>
+                {{/ifvalue}}
+                {{#ifvalue contractInfo.channelType value='SP'}}
+                <td>{{comma sumStats.sendCount}}</td>
+                <td>{{comma sumStats.receiveCount}}</td>
+                <td>{{comma sumStats.checkCount}}</td>
+                {{/ifvalue}}
+                {{#ifvalue contractInfo.channelType value='DFP'}}
+                <td>{{comma sumStats.displayCount}}</td>
+                <td>{{comma sumStats.checkCount}}</td>
+                {{/ifvalue}}
+
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</script>
+
+<script id="trendTemplate" type="text/x-handlebars-template">
+    <div class="ad_report">
+        <div class="report_group">
+            <div class="report">
+                <div class="report_top">
+                    <span class="report_group_title">{{solutionName}} 트렌드 리포트</span>
+                    <p>{{adreportContPlcName}} {{solutionName}}을 확인한 <em>고객 분석결과</em>를 알려드려요.</p>
+                </div>
+                <div class="report_wrap">
+                    <!-- 성별 -->
+                    <div class="chart" style="display:none">
+                        <div class="chart_container doughnut">
+                            <canvas class="canvas_gender_doughnut"></canvas><!-- 차트 -->
+                            <div class="legend legend_gender_doughnut"></div><!-- 범례 -->
+                        </div>
+                    </div>
+                    <!-- //성별 -->
+
+                    <div class="space high" style="padding:2rem 0 2rem; display:none;"><hr></div>
+
+                    <!-- 연령별 -->
+                    <div class="chart" style="display:none">
+                        <div class="chart_container doughnut">
+                            <canvas class="canvas_age_doughnut"></canvas><!-- 차트 -->
+                            <div class="legend legend_age legend_age_doughnut"></div><!-- 범례 -->
+                        </div>
+                    </div>
+                    <!-- //연령별 -->
+
+                    <div class="space high2" style="display:none"><hr></div>
+
+                    <!-- 거주지별 -->
+                    <div class="chart" style="display:none">
+                        <div class="chart_title">
+                            <span>거주지별</span>
+                        </div>
+                        <div class="chart_container bar">
+                            <canvas class="canvas_residence_bar"></canvas><!-- 차트 -->
+                        </div>
+                    </div>
+                    <!-- //거주지별 -->
+
+                    <div class="space" style="display:none"><hr></div>
+
+                    <!-- 관심상품별 -->
+                    <div class="chart" style="display:none">
+                        <div class="chart_title">
+                            <span>관심상품별</span>
+                        </div>
+                        <div class="chart_container bar">
+                            <canvas class="canvas_product_bar"></canvas><!-- 차트 -->
+                        </div>
+                    </div>
+                    <!-- //관심상품별 -->
+                </div>
+            </div>
+        </div>
+    </div>
+</script>
+
+<script id="imgTemplate" type="text/x-handlebars-template">
+    <div class="leaflet_img">
+        <div class="img_wrap">
+            <a href="javascript:void(0)">
+                {{#ifvalue ./channelType value='OP'}}
+                <img src="{{imgUrl}}" onerror="this.src='https://dt-static.syrup.co.kr/img_smb/img-mobilead-default@3x.png'">
+                {{/ifvalue}}
+                {{#ifvalue ./channelType value='BLE'}}
+                <img src="{{imgUrl}}" onerror="this.src='https://dt-static.syrup.co.kr/img_smb/img-locationad-default@3x.png'">
+                {{/ifvalue}}
+                {{#ifvalue ./channelType value='SP'}}
+                <img src="{{imgUrl}}" onerror="this.src='https://dt-static.syrup.co.kr/img_smb/img-pushad-default@3x.png'">
+                {{/ifvalue}}
+                {{#ifvalue ./channelType value='DFP'}}
+                <img src="{{imgUrl}}" onerror="this.src='https://dt-static.syrup.co.kr/img_smb/img-d-aad-default@3x.png'">
+                {{/ifvalue}}
+            </a>
+        </div>
+    </div>
+</script><!-- //시럽프렌즈 리포트 -->
+<script id="syrupFriendsAllAreaTemplate" type="text/x-handlebars-template">
+    <div class="syrup_friends_top">
+        <div class="title">시럽프렌즈 리포트</div>
+        <div class="info_summary_color">
+            <div class="info_top">
+                <span class="period">{{yymmddHan midInfo.startDate}} ~ {{yymmddHan midInfo.endDate}}</span>
+                <span class="txt"><em>{{midInfo.name}}</em></span>
+            </div>
+            <table>
+                <colgroup>
+                    <col width="53%">
+                    <col width="47%">
+                </colgroup>
+                <tbody>
+                <tr>
+                    <th>누적 적립 고객수</th>
+                    <th>누적 적립 건수</th>
+                </tr>
+                <tr>
+                    <td>{{comma midInfo.totalCustomer}}</td>
+                    <td>{{comma midInfo.totalPointCount}}</td>
+                </tr>
+                <tr>
+                    <th>누적 쿠폰 발급수</th>
+                    <th>누적 쿠폰 사용수</th>
+                </tr>
+                <tr>
+                    <td>{{comma midInfo.totalIssuedCount}}</td>
+                    <td>{{comma midInfo.totalUsedCount}}</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="record_wrap">
+        <div class="record_wrap_top">
+            <p>
+                <em>최근</em> 고객님의<br>
+                시럽프렌즈 실적이에요.
+            </p>
+        </div>
+        <div class="record">
+            <!-- 쿠폰 -->
+            <div class="info_summary">
+                <div class="info_top">
+                    <span class="period">{{yymmHan salesInfo.reportDate}}</span>
+                    <span class="txt">쿠폰</span>
+                </div>
+                <table>
+                    <colgroup>
+                        <col width="57.2%">
+                        <col width="42.8%">
+                    </colgroup>
+                    <thead>
+                    <tr>
+                        <th>발급수</th>
+                        <th>사용건수</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>{{comma salesInfo.couponInfo.statSumInfo.issuedCount}}</td>
+                        <td>{{comma salesInfo.couponInfo.statSumInfo.usedCount}}</td>
+                    </tr>
+                    </tbody>
+                </table>
+                <div class="detail">
+                    <table>
+                        <colgroup>
+                            <col width="35%">
+                            <col width="27%">
+                            <col width="24%">
+                            <col width="14%">
+                        </colgroup>
+                        <thead>
+                        <tr>
+                            <th>쿠폰명</th>
+                            <th>발급수</th>
+                            <th>사용수</th>
+                            <th>사용율</th>
+                        </tr>
+                        </thead>
+                        <tbody id="couponInfoStatListView">
+                        <!--
+                                                <tr id="SFCouponMoreTR">
+                                                    <td colspan="4">
+                                                        <div class="more">
+                                                            <a href="#" class="SFCouponMore"><span>더보기</span></a>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                        -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="SFCouponMoreView" style="display:none;">
+                    <div class="more">
+                        <a href="#" class="SFCouponMoreBtn"><span>더보기</span></a>
+                    </div>
+                </div>
+            <!-- // 쿠폰 -->
+        </div>
+        <div class="record">
+            <!-- 월간 적립포인트 -->
+            <div class="info_summary">
+                <div class="info_top">
+                    <span class="period">{{yymmHan salesInfo.reportDate}}</span>
+                    <span class="txt">신규고객</span>
+                </div>
+                <span class="value" style="top:1.825rem">{{comma salesInfo.newCustomerInfo.statSumInfo.newCustomerCount}}</span>
+            </div>
+            <div class="chart">
+                <div class="chart_title">
+                    <span>월간 신규 고객수</span>
+                    <span class="right">3개월 추이</span>
+                </div>
+                <div class="chart_container line">
+                    <canvas id="canvas_savepoint_line"></canvas><!-- 차트 -->
+                </div>
+            </div>
+            <!-- // 월간 적립포인트 -->
+        </div>
+        <div class="record">
+            <!-- 월간 적립고객수 -->
+            <div class="info_summary">
+                <div class="info_top">
+                    <span class="period">{{yymmHan salesInfo.reportDate}}</span>
+                    <span class="txt">적립고객</span>
+                </div>
+                <span class="value" style="top:1.825rem">{{comma salesInfo.issuedCustomerInfo.statSumInfo.issuedCustomerCount}}</span>
+            </div>
+            <div class="chart">
+                <div class="chart_title">
+                    <span>월간 적립 고객수</span>
+                    <span class="right">3개월 추이</span>
+                </div>
+                <div class="chart_container line">
+                    <canvas id="canvas_saveclient_line"></canvas><!-- 차트 -->
+                </div>
+            </div>
+            <!-- // 월간 적립고객수 -->
+        </div>
+        <div class="record">
+            <p class="msg">
+                이용안내<br>
+                SK플래닛은 시럽프렌즈 상품 제휴 사업자입니다.<br>
+                시럽프렌즈 이용시 발생하는포인트, 쿠폰의 적립 및 사용 등
+                거래에는 일체 책임을 지지 않습니다.
+            </p>
+        </div>
+    </div>
+</script>
+
+<script id="syrupFriendsCounponStatListTemplate" type="text/x-handlebars-template">
+{{#each statInfo.statList}}
+<tr class="coupontStatRowView">
+    <td><span class="coupon_name">{{couponName}}</span></td>
+    <td>{{comma issuedCount}}</td>
+    <td>{{comma usedCount}}</td>
+    <td>{{calcPercent usedCount issuedCount}}<span class="percent">%</span></td>
+</tr>
+{{/each}}
+
+</script>
+<script id="syrupFriendsNodataTemplate" type="text/x-handlebars-template">
+    <div class="leaflet syrup_friends">
+        <div class="leaflet_report">
+            <span class="title">시럽프렌즈 리포트</span>
+        </div>
+        <div class="no_report">
+            <div>
+							<span>
+								현재 시럽프렌즈<br>
+								제휴사가 아닙니다.
+							</span>
+                <p>
+                    매장에서 상품 구매한 고객에게 포인트적립, 쿠폰발송, 마케팅정보 발송이 필요하다면 지금 신청하세요.
+                </p>
+                <div class="btn">
+                    <a href="https://pointda.ceos.kr/" target="_blank">시럽프렌즈란?</a>
+                </div>
+            </div>
+        </div>
+
+        <details>
+            <summary><span>신청하기</span></summary>
+
+            <div class="input_form">
+                <span class="title">시럽프렌즈를 신청하세요</span>
+                <div class="input_form_wrap">
+                    <form>
+                        <fieldset>
+                            <div class="info_form">
+                                <ul>
+                                    <li class="on"><!-- 기본 입력 li에 on class 추가 -->
+                                        <span class="input_title">상호</span>
+                                        <div class="input_wrap">
+                                            <input type="text" class="contents_input" value="{{contPlcName}}" readonly>
+                                        </div>
+                                    </li>
+                                    <li class="on"><!-- 기본 입력 li에 on class 추가 -->
+                                        <span class="input_title">신청일</span>
+                                        <div class="input_wrap">
+                                            <input type="text" class="contents_input" value="{{yyyymmddHan applyDate}}" readonly>
+                                        </div>
+                                    </li>
+                                </ul>
+                                <div class="btn adApplySFNodataBtn">
+                                    <button>신청하기</button>
+                                </div>
+                                <div class="done" style="display:none">
+                                    <p>
+                                        <em>요청되었습니다.</em><br>
+                                        담당자가 직접 연락드릴예정입니다.
+                                    </p>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </form>
+                </div>
+                <p class="msg">
+                    이용안내<br>
+                    SK플래닛은 시럽프렌즈 상품 제휴 사업자입니다.<br>
+                    시럽프렌즈 이용시 발생하는포인트, 쿠폰의 적립 및 사용 등
+                    거래에는 일체 책임을 지지 않습니다.
+                </p>
+            </div>
+        </details>
+    </div>
+</script>
+<script id="targetTemplate" type="text/x-handlebars-template">
+				<!-- 광고 타겟고객 추출 리포트 -->
+				<div class="report_group reportTargetContainer">
+					<div class="report">
+						<div class="report_top">
+							<span class="report_group_title">광고 타겟고객 추출</span>
+							<span class="report_group_sub_title">SK플래닛 Data Platform</span>
+						</div>
+						<div class="report_wrap">
+							<!-- 방문확률이 높은 고객 -->
+							<div class="chart" id="adreportTargetVisit">
+								<div class="chart_title">
+									<p>
+										최근 3개월간 매장주변 방문고객활동 분석결과<br>
+										{{contPlcName}} 광고집행시<br>
+										<em>방문확률이 높은 고객은 {{comma liveAroundCustCnt}}명</em> 입니다.
+									</p>
+								</div>
+								<div class="chart_container doughnut">
+								    <canvas id="canvas_visit_doughnut"></canvas><!-- 차트 -->
+								    <div id="legend_visit_doughnut" class="legend"></div><!-- 범례 -->
+								</div>
+								<details>
+									<summary><span>광고 집행 신청하기</span></summary>
+
+									<div class="input_form">
+										<span class="title">광고를 신청하세요</span>
+										<div class="input_form_wrap">
+											<form>
+												<fieldset>	
+													<div class="info_form">
+														<ul>
+															<li class="on"><!-- 기본 입력 li에 on class 추가 -->
+																<span class="input_title">상호</span>
+																<div class="input_wrap">
+																	<input type="text" class="contents_input" value="{{contPlcName}}" readonly>
+																</div>
+															</li>
+															<li class="on"><!-- 기본 입력 li에 on class 추가 -->
+																<span class="input_title">신청일</span>
+																<div class="input_wrap">
+																	<input type="text" class="contents_input" value="{{yyyymmddHan applyDate}}" readonly>
+																</div>
+															</li>
+														</ul>
+														<div class="btn adApplyTarget" data-apply-type="AT-V">
+															<button>신청하기</button>
+														</div>
+														<div class="done" style="display:none">
+															<p>
+																<em>요청되었습니다.</em><br>
+																담당자가 직접 연락드릴예정입니다.
+															</p>
+														</div>
+													</div>
+												</fieldset>
+											</form>
+										</div>
+									</div>
+								</details>
+							</div>
+							<!-- // 방문확률이 높은 고객 -->
+
+							<div class="space" id="targetGubunSpace" style="display:none"><hr></div>
+
+							<!-- 광고 확인 확률이 높은 고객 -->
+							<div class="chart" id="adreportTargetClick">
+								<div class="chart_title">
+									<p>
+										최근 3개월간 유사광고 반응고객 분석결과<br>
+                                        {{contPlcName}} 광고집행시<br>
+										<em>광고를 확인할 확률이 높은 고객은 {{comma adClickCustCnt}}명</em> 입니다.
+									</p>
+								</div>
+								<div class="chart_container doughnut">
+								    <canvas id="canvas_ad_doughnut"></canvas><!-- 차트 -->
+								     <div id="legend_ad_doughnut" class="legend"></div><!-- 범례 -->
+								</div>
+								<details>
+									<summary><span>광고 집행 신청하기</span></summary>
+
+									<div class="input_form">
+										<span class="title">광고를 신청하세요</span>
+										<div class="input_form_wrap">
+											<form>
+												<fieldset>	
+													<div class="info_form">
+														<ul>
+															<li class="on"><!-- 기본 입력 li에 on class 추가 -->
+																<span class="input_title">상호</span>
+																<div class="input_wrap">
+																	<input type="text" class="contents_input" value="{{contPlcName}}" readonly>
+																</div>
+															</li>
+															<li class="on"><!-- 기본 입력 li에 on class 추가 -->
+																<span class="input_title">신청일</span>
+																<div class="input_wrap">
+																	<input type="text" class="contents_input" value="{{yyyymmddHan applyDate}}" readonly>
+																</div>
+															</li>
+														</ul>
+														<div class="btn adApplyTarget" data-apply-type="AT-C">
+															<button>신청하기</button>
+														</div>
+														<div class="done" style="display:none">
+															<p>
+																<em>요청되었습니다.</em><br>
+																담당자가 직접 연락드릴예정입니다.
+															</p>
+														</div>
+													</div>
+												</fieldset>
+											</form>
+										</div>
+									</div>
+								</details>
+							</div>
+							<!-- // 광고 확인 확률이 높은 고객 -->
+						</div>
+					</div>
+				</div>
+				<!-- //광고 타겟고객 추출 리포트 -->
+</script>
+
+
+<script id="displayTemplate" type="text/x-handlebars-template">
+    {{#each this}}
+    <div id="divmenu{{indexToOrderNo @index}}" class="divmenu" data-channel-type="{{this}}">
+        {{#ifvalue this value='OP'}}
+            
+            				<!-- 모바일 전단 -->
+            				<div class="leaflet mobile" id="mobileAllArea">
+            					<!-- 모바일전단 광고 리포트 -->
+            					<div class="leaflet_report reportArea">
+            						<span class="title">모바일전단 광고 리포트</span>
+            
+            						<!--  광고 이미지 -->
+                                    <div id="mobileImg">
+            
+                                    </div>
+            						<!--  // 광고 이미지 -->
+            
+                                    <div id="mobileSum">
+            
+                                    </div>
+            
+                                    <div id="mobileDaily">
+            
+                                    </div>
+            
+                                    <div id="mobilePopup" class="imgPopup">
+                                        
+                                    </div>
+            					</div>
+            					<!-- //모바일전단 광고 리포트 -->
+            
+                                <div id="mobileMonth">
+            
+                                </div>
+                                <!--<div id="mobileMonth">-->
+            
+                                <div id="mobileTrend">
+            
+                                </div>
+                                <!--<div id="mobileTrend">-->
+            
+            				</div>
+            				<!-- // 모바일 전단 -->
+            
+                            <div id="mobileNoData">
+            
+                            </div>
+                            <!--<div id="mobileNoData">-->
+        {{/ifvalue}}
+        {{#ifvalue this value='BLE'}}
+            
+            				<!-- 위치 광고 -->
+            				<div class="leaflet location" id="locationAllArea">
+            					<!-- 위치 광고 리포트 -->
+            					<div class="leaflet_report reportArea">
+            						<span class="title">위치 광고 리포트</span>
+            
+                                    <!--  광고 이미지 -->
+                                    <div id="locationImg"></div>
+                                    <!--  // 광고 이미지 -->
+            
+                                    <div id="locationSum">
+                                    </div>
+            
+                                    <div id="locationDaily">
+                                    </div>
+            
+                                    <div id="locationPopup" class="imgPopup">
+                                    </div>
+                                </div>
+                                <!-- 위치 광고 리포트 -->
+            
+                                <div id="locationMonth">
+                                </div>
+                                <!--<div id="locationMonth">-->
+            
+                                <div id="locationTrend">
+                                </div>
+                                <!--<div id="locationTrend">-->
+            
+            				</div>
+            				<!-- // 위치 광고 -->
+            
+                            <div id="locationNoData">
+                            </div>
+                            <!--<div id="locationNoData">-->
+        {{/ifvalue}}
+        {{#ifvalue this value='SP'}}
+            
+            				<!-- 푸시 광고 -->
+            				<div class="leaflet push" id="pushAllArea">
+            					<!-- 푸시 광고 리포트 -->
+            					<div class="leaflet_report reportArea">
+            						<span class="title">푸시광고 리포트</span>
+            
+                                    <!--  광고 이미지 -->
+                                    <div id="pushImg">
+                                    </div>
+                                    <!--  // 광고 이미지 -->
+            
+                                    <div id="pushSum">
+                                    </div>
+            
+                                    <div id="pushDaily">
+                                    </div>
+            
+                                    <div id="pushPopup"  class="imgPopup">
+            
+                                    </div>
+            
+            					</div>
+            					<!-- //푸시 광고 리포트 -->
+            
+            					<!-- 6개월 실적 -->
+                                <div id="pushMonth">
+                                </div>
+                                <!--<div id="pushMonth">-->
+            					<!-- // 6개월 실적 -->
+            
+            					<!-- 푸시 광고 트렌드 리포트 -->
+                                <div id="pushTrend">
+            
+                                </div>
+                                <!--<div id="pushTrend">-->
+            					<!-- //푸시 광고 트렌드 리포트 -->
+            				</div>
+            				<!-- // 푸시 광고 -->
+            
+            				<!-- 푸시 광고 리포트 없을때 -->
+                            <div id="pushNoData">
+            
+                            </div>
+                            <!--<div id="pushNoData">-->
+            				<!-- //푸시 광고 리포트 없을때 -->
+        {{/ifvalue}}
+        {{#ifvalue this value='DFP'}}
+            
+            				<!-- 배너 광고 -->
+            				<div class="leaflet banner" id="bannerAllArea">
+            					<!-- 배너 광고 리포트 -->
+            					<div class="leaflet_report reportArea">
+            						<span class="title">배너광고 리포트</span>
+            
+                                    <!--  광고 이미지 -->
+                                    <div id="bannerImg">
+                                    </div>
+                                    <!--  // 광고 이미지 -->
+            
+                                    <div id="bannerSum">
+                                    </div>
+            
+                                    <div id="bannerDaily">
+                                    </div>
+            
+                                    <div id="bannerPopup"  class="imgPopup">
+            
+                                    </div>
+            
+            					</div>
+            					<!-- //배너 광고 리포트 -->
+            
+            					<!-- 6개월 실적 -->
+                                <div id="bannerMonth">
+                                </div>
+                                <!-- // 6개월 실적 -->
+            				</div>
+            				<!-- // 배너 광고 -->
+            
+            				<!-- 배너 광고 리포트 없을때 -->
+                            <div id="bannerNoData">
+                            </div>
+                            <!-- //배너 광고 리포트 없을때 -->
+        {{/ifvalue}}
+        {{#ifvalue this value='SF'}}
+            <!-- 시럽프렌즈 리포트 -->
+            <div class="syrup_friends" id="syrupFriendsAllArea" style="display:none;">
+            </div>
+            <!-- 시럽프렌즈 리포트 없을때 -->
+            <div id="syrupFriendsNodata" style="display:none;">
+            </div>
+            <!-- //시럽프렌즈 리포트 없을때 -->
+            
+        {{/ifvalue}}
+    </div>
+    {{/each}}
+</script>
+
+<script id="menuListTemplate" type="text/x-handlebars-template">
+    {{#each this}}
+    <div class="swiper-slide">
+        <a href="#" id="menu{{indexToOrderNo @index}}" class="{{#if @first}}mobile on{{/if}} menuRow" data-channel-type="{{this}}">
+                            <span>
+                                {{#ifvalue this value='OP'}}
+                                    모바일전단
+                                {{/ifvalue}}
+                                {{#ifvalue this value='BLE'}}
+                                    위치광고
+                                {{/ifvalue}}
+                                {{#ifvalue this value='SP'}}
+                                    푸시광고
+                                {{/ifvalue}}
+                                {{#ifvalue this value='DFP'}}
+                                    배너광고
+                                {{/ifvalue}}
+                                {{#ifvalue this value='SF'}}
+                                    시럽프렌즈
+                                {{/ifvalue}}
+                            </span>
+        </a>
+    </div>
+    {{/each}}
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/6.5.1/swiper-bundle.js"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.min.js"></script>
+
+<!-- build:js(./) /resources/js/adreport.components.script.min.js -->
+<script src="/resources/components/jquery/dist/jquery.js?timestamp=20250114_163222"></script>
+<script src="/resources/components/handlebars/handlebars.js?timestamp=20250114_163222"></script>
+<script src="/resources/components/jquery-form/jquery.form.js?timestamp=20250114_163222"></script>
+<!-- endbuild -->
+<!-- build:js(./) /resources/js/adreport.common.script.min.js -->
+<script src="/resources/common/jstorage.js?timestamp=20250114_163222"></script>
+<script src="/resources/common/jquery-json/jquery-json.js?timestamp=20250114_163222"></script>
+<script src="/resources/common/Chart_plugin.js?timestamp=20250114_163222"></script>
+<script src="/resources/common/util.js?timestamp=20250114_163222"></script>
+<!-- endbuild -->
+<script src="/resources/js/pages/stats/stats-common.js?timestamp=20250114_163222"></script>
+    <script src="/resources/js/pages/stats/reporting-common.js?timestamp=20250114_163222"></script>
+    <script src="/resources/js/pages/stats/reporting.js?timestamp=20250114_163222"></script>
+    <script src="/resources/js/pages/stats/reporting-ad_summary.js?timestamp=20250114_163222"></script>
+    <script src="/resources/js/pages/stats/reporting-banner.js?timestamp=20250114_163222"></script>
+    <script src="/resources/js/pages/stats/reporting-location.js?timestamp=20250114_163222"></script>
+    <script src="/resources/js/pages/stats/reporting-menu.js?timestamp=20250114_163222"></script>
+    <script src="/resources/js/pages/stats/reporting-mobile.js?timestamp=20250114_163222"></script>
+    <script src="/resources/js/pages/stats/reporting-push.js?timestamp=20250114_163222"></script>
+    <script src="/resources/js/pages/stats/reporting-syrupfriends.js?timestamp=20250114_163222"></script>
+    <script src="/resources/js/pages/stats/reporting-target.js?timestamp=20250114_163222"></script>
+    <script src="/resources/js/pages/stats/reporting-tmpl_dailystat.js?timestamp=20250114_163222"></script>
+    <script src="/resources/js/pages/stats/reporting-tmpl_imgpopup.js?timestamp=20250114_163222"></script>
+    <script src="/resources/js/pages/stats/reporting-tmpl_monthstat.js?timestamp=20250114_163222"></script>
+    <script src="/resources/js/pages/stats/reporting-tmpl_nodata.js?timestamp=20250114_163222"></script>
+    <script src="/resources/js/pages/stats/reporting-tmpl_sumstat.js?timestamp=20250114_163222"></script>
+    <script src="/resources/js/pages/stats/reporting-tmpl_trend.js?timestamp=20250114_163222"></script>
+    <script src="/resources/js/pages/stats/reporting-tmpl_img.js?timestamp=20250114_163222"></script>
+    <script src="/resources/js/pages/stats/reporting-tmpl_syrupfriends_nodata.js?timestamp=20250114_163222"></script>
+</body>
+</html>

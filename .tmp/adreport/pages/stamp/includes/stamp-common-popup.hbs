@@ -1,0 +1,131 @@
+<!-- modal dialog -->
+<!-- 기본 알림 팝업 -->
+<div id="deletePlzId_dialog" class="modal modal_dialog commonPopup" role="dialog" style="display: none;">
+	<div class="modal_wrap">
+		<div class="modal_body" role="document">
+			<div class="dialog_wrap">
+				<p class="dialog_title commonPopupTitle">
+				</p>
+				<p class="dialog_dsc commonPopupContent">
+					당첨 정보 입력이 완료되었습니다. 자세한 수령 일정은 이벤트 안내를 참고해 주세요.
+				</p>
+			</div>
+			<div class="dialog_footer">
+				<div class="modal_btn_area">
+                    <button type="button" class="btn_solid_default commonPopupCancel" >취소</button>
+					<button type="button" class="btn_solid_primary commonPopupOk" >확인</button>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="dimmed"></div>
+</div>
+<!-- //modal dialog -->
+
+<!-- modal 참여번호 인증 -->
+<div class="modal modal_certif active attendCodePopup" role="dialog" style="display: none">
+    <div class="modal_wrap">
+        <!-- modal_body -->
+        <div class="modal_body" role="document">
+            <div class="modal_header">
+                <h2 class="modal_title">참여를 위해 참여번호 확인이 필요해요.</h2>
+            </div>
+
+            <!-- modal content -->
+            <div class="modal_content">
+
+                <div class="form_group">
+                    <!-- [D] .c_input_underline + { 강조 .-spot / 부적합 .invalid } -->
+                    <span class="c_input_underline -spot attendCodeInputArea">
+						<input type="text" id="attendCode" placeholder="참여번호 입력" title="참여번호 입력" value="" class="input attendCodeInput">
+					</span>
+                </div>
+            </div>
+            <!-- //modal content -->
+
+            <div class="modal_footer">
+                <p class="dsc_warning attendCodeError" style="display:none;"><em>참여코드가 틀립니다. <br>다시 확인 후 입력해주세요.</em></p>
+                <div class="modal_btn_area">
+                    <button type="button" class="btn_solid_primary attendCodeOk" disabled>입력 완료</button>
+                </div>
+            </div>
+
+            <button type="button" class="btn_close_modal"><span class="g_ir">팝업 닫기</span></button>
+        </div>
+        <!-- //modal_body -->
+    </div>
+    <div class="dimmed"></div>
+</div>
+<!-- //modal 참여번호 인증 -->
+
+<!-- modal 휴대폰인증 -->
+<div class="modal modal_certif active" role="dialog" id="smsAuthPopupSection" style="display:none;" data-popup-type="STAMP">
+    <div class="modal_wrap">
+
+        <!-- modal_body -->
+        <div class="modal_body" role="document">
+            <div class="modal_header">
+                <h2 class="modal_title" id="l_smsPopupTitme"></h2>
+            </div>
+
+            <!-- modal content -->
+            <div class="modal_content">
+
+                <div class="form_group">
+                    <!-- [D] .c_input_underline + { 강조 .-spot / 부적합 .invalid } -->
+                    <span class="c_input_underline">
+						<input type="text" id="mdn" placeholder="‘-’없이 숫자만 입력" title="휴대폰 번호 입력" value="01076549876" class="input only-number">
+						<span class="input_side">
+							<!-- [D] .btn_* + { 강조 .spot } -->
+							<button type="button" id="sendSmsBtn" class="btn_default -sm btn_cert">인증요청</button>
+						</span>
+					</span>
+                </div>
+
+                <div class="form_group" id="smsAuthRow" style="display: none;">
+                    <!-- [D] .c_input_underline + { 강조 .-spot / 부적합 .invalid } -->
+                    <span class="c_input_underline -spot">
+						<input type="text" id="checkPhoneNumber" placeholder="인증번호입력" title="인증번호 입력" value="" class="input only-number">
+						<span class="input_side">
+							<em class="time" id="smsLimitMinute">02:11</em>
+						</span>
+					</span>
+                </div>
+                <!-- [D] .form_msg + { 부적합 .invalid / 활성화 .active } -->
+                <p class="form_msg invalid active" id="smsAuthErroCountMent">인증번호가 일치하지 않아요 (1/5)</p>
+
+            </div>
+            <!-- //modal content -->
+
+            <div class="modal_footer">
+                <p class="dsc_warning" id="smsErrorMsg" style="display: none;"><em>입력 시간이 초과됐어요. <br>인증번호를 다시 요청해 주세요</em></p>
+                <div class="modal_btn_area">
+                    <button type="button" class="btn_solid_primary" id="confirmSmsCodeBtn">본인인증 완료</button>
+                </div>
+            </div>
+
+            <button type="button" class="btn_close_modal"><span class="g_ir">팝업 닫기</span></button>
+        </div>
+        <!-- //modal_body -->
+    </div>
+    <div class="dimmed"></div>
+</div>
+<!-- //modal 휴대폰인증 -->
+
+<!-- modal 로딩중 -->
+<div class="modal modal_loading active geoLocationLoading" style="display:none;" role="dialog">
+    <div class="modal_wrap">
+        <!-- modal_loading_cont -->
+        <div class="modal_loading_cont">
+            <!-- c_guide -->
+            <div class="c_guide">
+                <span class="ico_none not_done -sm"></span>
+            </div>
+            <!-- //c_guide -->
+
+        </div>
+        <!-- //modal_loading_cont -->
+    </div>
+    <div class="dimmed"></div>
+</div>
+<!-- //modal 로딩중 -->

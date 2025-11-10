@@ -1,0 +1,134 @@
+.smooth-scroll {
+  scroll-behavior: smooth;
+}
+.background-image {
+  position: fixed;
+  width: 100%;
+  height: calc(100 * var(--vh));
+  z-index: -1;
+}
+.title-20px {
+  text-overflow: ellipsis;
+  font-size: 22px;
+  line-height: 24px;
+  letter-spacing: -0.5px;
+  font-weight: 800;
+}
+.title-20px-400 {
+  text-overflow: ellipsis;
+  font-size: 22px;
+  line-height: 24px;
+  letter-spacing: -0.5px;
+  font-weight: 500;
+}
+.title-16px {
+  text-overflow: ellipsis;
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: -0.5px;
+  font-weight: 600;
+}
+.body-14px {
+  font-size: 16px;
+  letter-spacing: -0.5px;
+  font-weight: 400;
+}
+.body-12px {
+  font-size: 14px;
+  letter-spacing: -0.5px;
+  font-weight: 500;
+}
+.label-14px {
+  font-size: 16px;
+  letter-spacing: -0.5px;
+  font-weight: 600;
+}
+
+.label-11px {
+  font-size: 12px;
+  letter-spacing: -0.5px;
+  font-weight: 400;
+}
+.modal-14px {
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: -0.5px;
+}
+.icon-xs {
+  width: 16px;
+  height: 16px;
+}
+.icon-sm {
+  width: 20px;
+  height: 20px;
+}
+.icon-md {
+  width: 28px;
+  height: 28px;
+}
+.icon-lg {
+  width: 40px;
+  height: 40px;
+}
+.icon-fit {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+.icon-26px {
+  width: 24px;
+  min-width: 24px;
+  height: 24px;
+  min-height: 24px;
+}
+.icon-sepaker {
+  width: 32px;
+  height: 40px;
+}
+.user-marker-container {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  animation: ping-animation 1.5s infinite;
+  background-color: var(--color-gray-20);
+  z-index: 2;
+}
+.user-marker {
+  width: 16px;
+  height: 16px;
+  background-color: #5a71ec;
+  border-radius: 50%;
+  box-shadow: 0px 2px 5px rgba(118, 118, 121, 0.3);
+}
+.selected-content-marker-container {
+  position: relative;
+  width: 48px;
+  height: 52px;
+  z-index: 3;
+}
+.selected-content-marker-container-image {
+  position: absolute;
+  left: 9px;
+  top: 7px;
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+  border: 1px solid var(--color-white);
+}
+.default-marker-container {
+  position: relative;
+  width: 28px;
+  height: 33px;
+}
+.default-marker-icon {
+  position: absolute;
+  width: 100%;
+  top: 50%;
+  left: 19px;
+  transform: translate(-50%, -50%);
+}

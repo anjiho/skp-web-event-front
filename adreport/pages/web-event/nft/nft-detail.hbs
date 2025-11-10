@@ -1,0 +1,124 @@
+---
+layout: default-event.hbs
+title: Play AR
+jsfile:
+- pages/web-event/nft/nft-detail
+- pages/web-event/ocb
+---
+<div class="wrap">
+    <!-- header 영역  -->
+    <header class="moweb_header">
+        <a href="javascript:history.back()">&lt;</a>
+        <div><span id="title"></span></div>
+    </header>
+    <!-- //header 영역 -->
+    <section>
+        <!-- NFT 상세 -->
+        <div class="nft_detail" id="nftRepositoryDetailTemplateDiv" style="display: none;">
+            <script id="nftRepositoryDetailTemplate" type="text/x-handlebars-template">
+            
+            \{{#if (lte this.holderTranceStatus 0)}}
+            <div class="img_wrap"><img src="\{{ this.nftImgUrl }}" alt=""></div>
+            \{{/if}}
+            \{{#if (gte this.holderTranceStatus 1)}}
+            <div class="img_wrap"><img src="\{{ this.nftInactiveImgUrl }}" alt=""></div><!-- 비활성화 이미지 -->
+            \{{/if}}
+            
+            <div class="detail_info">
+
+                <span class="title">\{{ this.productName }}</span>
+                <div class="win">
+                    <div class="win_token">
+                        <span class="detail_title">\{{getString 'WINNING_TOKEN_ID'}}</span>
+                        <p>\{{ this.nftTokenInfo.nftTokenId }} </p>
+                    </div>
+                    <div class="win_date">
+                        <span class="detail_title">\{{getString 'WINNING_DATE'}}</span>
+                        <span class="date">\{{ this.createdDate }}</span>
+                    </div>
+                    <p>\{{getString 'NFT_WALLET_ADDRESS_GUIDE'}}</p>
+                </div>
+                \{{#if (isNotNull this.nftBenefitInfo)}}
+                <div class="detail">
+                    <span>\{{getString 'DETAIL_INFORMATION'}}</span>
+                    <ul>
+                        \{{#each this.nftBenefitInfo}}
+                        <li>
+                            <span>\{{ nftBenefitName }}</span>
+                            <p>\{{ nftBenefitDesc }}</p>
+                        </li>
+                        \{{/each}}
+                    </ul>
+                </div>
+                \{{/if}}
+            </div>
+            </script>
+        </div>
+        <!-- // NFT 상세 -->
+
+        <!-- 쿠폰 상세 -->
+        <div class="nft_detail" id="couponRepositoryDetailTemplateDiv" style="display: none;">
+            <script id="couponRepositoryDetailTemplate" type="text/x-handlebars-template">
+            \{{#ifvalue this.isUse value=false}}
+                <div class="img_wrap"><img src="\{{this.nftImgUrl}}" alt="" ></div>
+            \{{/ifvalue}}
+            \{{#ifvalue this.isUse value=true}}
+                <div class="img_wrap"><img src="\{{this.nftInactiveImgUrl}}" alt="" ></div>
+            \{{/ifvalue}}
+            
+            <div class="detail_info">
+                <span class="title">\{{ this.productName }}</span>
+                <div class="win couponInfoArea">
+                    <div class="win_token">
+                        <span class="detail_title">\{{getString 'WINNING_COUPON_NUMBER'}}</span>
+                        <div class="barcode" style="">
+                            <div id="barcodeImg" style="margin: auto;"></div>
+                        </div>
+                        <p class="barcodeRandomViewArea" data-coupon-id="\{{ this.couponCode }}">
+                            \{{ this.couponCode }}
+                        </p>
+
+                        \{{#each this.couponRepositoryButtonList}}
+                        \{{#ifvalue repositoryButtonType value='CONFIRM'}}
+                            <a href="javascript:void(0);" id="useCouponBtn" class="useCouponBtn" style="margin-top:10px;">\{{repositoryButtonText}}</a>
+                        \{{/ifvalue}}
+                        \{{#ifvalue repositoryButtonType value='COPY'}}
+                            <a href="javascript:void(0);" class="line copyBtn" style="margin-top:10px;">\{{repositoryButtonText}}</a>
+                        \{{/ifvalue}}
+                        \{{#ifvalue repositoryButtonType value='URL'}}
+                            <a href="\{{repositoryButtonTargetUrl}}" class="line urlBtn" style="margin-top:10px;" target='_blank'>\{{repositoryButtonText}}</a>
+                        \{{/ifvalue}}
+                        \{{/each}}
+
+                    </div>
+                </div>
+                \{{#if (isNotNull this.benefitInfo)}}
+                <div class="detail">
+                    <span>\{{getString 'DETAIL_INFORMATION'}}</span>
+                    \{{#iflarger this.benefitInfo.length value=0}}
+                    <ul>
+                        \{{#each this.benefitInfo}}
+                        <li>
+                            <span>\{{ nftBenefitName }}</span>
+                            <p>\{{ nftBenefitDesc }}</p>
+                        </li>
+                        \{{/each}}
+                    </ul>
+                    \{{/iflarger}}
+                </div>
+                \{{/if}}
+            </div>
+            </script>
+        </div>
+        <!-- // 쿠폰 상세 -->
+        <div class="desc" style="display:none;" id="etcDescImgUrlArea">
+            <img src="" alt="" id="etcDescImgUrl">
+        </div>
+
+    </section>
+
+    <!-- 공통 팝업 -->
+    {{> common-popup }}
+    <!-- //공통 팝업 -->
+    
+</div>

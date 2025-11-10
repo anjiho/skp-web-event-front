@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <meta http-equiv="CACHE-CONTROL" content="NO-CACHE">
+    <title>서베이고</title>
+    <meta name="viewport" content="user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, width=device-width">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css" integrity="sha512-NmLkDIU1C/C88wi324HBc+S2kLhi08PN5GDeUVVVC/BVt/9Izdsc9SVeVfA1UZbY3sHUlDSyRXhCzHfr6hmPPw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.6/dist/web/static/pretendard-dynamic-subset.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css">
+
+    <!-- build:css(./) /resources/css/web-event.surveygo.style.min.css -->
+    <link rel="stylesheet" href="/resources/css/common.css?timestamp=20250114_163222">
+    <link data="a" rel="stylesheet" href="/resources/css/surveygo.css?timestamp=20250114_163222">
+    <!-- endbuild -->
+
+
+</head>
+<body onunload="alert('방문해 주셔서 감사합니다.nn좋은 하루 되세요.');">
+
+
+
+<!-- 첫 화면 (로딩 화면)은 실제 페이지 로딩 시간과는 무관하게 무조건 2초 후에 다음 페이지로 이동하도록 개발 반영 부탁 드립니다. (디자인 측 요청) -->
+<div class="skp_loading">
+    <img src="../../../resources/img/img_loading.gif" class="img_block" alt="">
+    <h1 class="txt02" data-string-key="SURVEY_START_LOADING">즐거운 서베이 시작해요</h1>
+    <h2 data-string-key="SURVEY_GO">survey GO</h2>
+</div>
+
+<div class="skp_wrap mainArea" style="display: none;">
+    <!-- skip navigation -->
+    <div class="skip_nav">
+        <ul>
+            <li><a href="#skp_container" id="scrollTop" data-string-key="GO_MAIN_CONTENT_AREA">본문 콘텐츠 영역으로 바로가기</a></li>
+        </ul>
+    </div>
+    <!--// skip navigation -->
+    <hr>
+
+    <!-- head progress -->
+    <header class="head_progress">
+        <div class="prog_bar_box">
+            <label for="ing" data-string-key="SURVEY_STATUS">설문진행 상황</label>
+            <progress id="ing" max="100" value="10">10%</progress>
+            <img src="../../../resources/img/ico_3d_giftbox.gif" class="deco_ico nomalDecoIco" alt="">
+            <img src="../../../resources/img/ico_3d_fin.png" class="deco_ico lastDecoIco" alt="" style="display: none;"> <!-- 완료 시 장식 아이콘 -->
+        </div>
+    </header>
+    <!--// head progress -->
+    <hr>
+
+    <!-- container -->
+    <div id="skp_container" class="skp_container subpage_type">
+
+    </div>
+    <!--// container -->
+    <hr>
+
+    <!-- foot -->
+    <footer class="skp_foot" id="foot_area">
+
+    </footer>
+    <!--// foot -->
+
+    <div class="toast_popup customNormalToast" style="display: none;">
+        <p class="toast-text"></p>
+    </div>
+
+    <div class="toast_popup customAndAlertToast" style="display: none;">
+        <p><img src="../../../resources/img/ico_3d_hand.png" class="deco_ico" alt=""><span data-string-key="QUESTIONS_LEFT_3">3문항 남았어요!</span></p>
+    </div>
+
+    <!-- complex toast popup -->
+    <div class="comp_toast_wrap" style="display:none;">
+        <div class="comp_toast_popup">
+            <div class="pop_result_box">
+                <img src="../../../resources/img/img_3d_clap.gif" class="img_block answerResultTrue" alt="">
+                <h1 class="answerResultTrue" data-string-key="CORRECT_ANSWER_MSG">정답입니다!</h1>
+
+                <img src="../../../resources/img/img_3d_fail.gif" class="img_block answerResultFalse" alt="">
+                <h1 class="answerResultFalse" data-string-key="WRONG_ANSWER">틀렸습니다!</h1>
+                <p class="g_txt answerResultFalse answerRetryTxt" data-string-key="TRY_AGAIN">다시 시도해보세요.</p>
+            </div>
+        </div>
+    </div>
+    <!--// complex toast popup -->
+
+    <!-- modal popup -->
+    <!-- 이미지 스와이프 리스트 모달 팝업 -->
+    <div class="skp_modal_popup subjectPopupImgList-area" style="display: none;">
+        <div class="skp_dimmed_layer"></div>
+        <div class="skp_modal_inner">
+            <button type="button" id="btn_pop_closed" class="pop_closed modalPopup-close popupImgClose" data-string-key="MODAL_CLOSE">모달 팝업 닫기</button>
+            <div class="sw_gal_wrap">
+                <div class="swiper sw_img_gal">
+                    <div class="swiper-wrapper subjectPopupImg-area">
+                        <div class="swiper-slide"><img src="" class="img-block" alt=""></div>
+                        <div class="swiper-slide"><img src="" class="img-block" alt=""></div>
+                        <div class="swiper-slide"><img src="" class="img-block" alt=""></div>
+                        <div class="swiper-slide"><img src="" class="img-block" alt=""></div>
+                    </div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--// modal popup -->
+
+    <!-- modal popup -->
+    <!-- 힌트 / 정답설명 / 오답설명 모달팝업 -->
+    <div class="skp_modal_popup hintPopup-area" style="display: none;">
+        <div class="skp_modal_inner">
+            <button type="button" id="btn_pop_closed" class="pop_closed modalPopup-close hintClose" data-string-key="MODAL_CLOSE">모달 팝업 닫기</button>
+            <div class="pop_img_type_box hint_type">
+                <img src="" class="img_block hintImg" alt="">
+            </div>
+        </div>
+    </div>
+    <!--// modal popup -->
+
+    <!-- modal popup -->
+    <!-- 정답설명 모달팝업 -->
+    <div class="skp_modal_popup quizAnswerYPopup-area" style="display: none;">
+        <div class="skp_dimmed_layer"></div>
+        <div class="skp_modal_inner">
+            <div class="pop_result_tit_box">
+                <h1><img src="../../../resources/img/ico_3d_clap.png" class="ico" data-string-key="CORRECT_ANSWER_MSG" alt="">정답입니다!</h1>
+            </div>
+            <div class="pop_img_type_box">
+                <img src="" class="img_block answerYImage" alt="">
+            </div>
+            <div class="cmm_ok_module">
+                <button type="button" id="btn_pop_confirm" class="modalPopup-close" data-string-key="CONFIRM">확인</button>
+            </div>
+        </div>
+    </div>
+    <!--// modal popup -->
+
+    <!-- modal popup -->
+    <!-- 오답설명 모달팝업 -->
+    <div class="skp_modal_popup quizAnswerNPopup-area" style="display: none;">
+        <div class="skp_dimmed_layer"></div>
+        <div class="skp_modal_inner">
+            <div class="pop_result_tit_box">
+                <h1><img src="../../../resources/img/ico_3d_fail.png" class="ico" data-string-key="WRONG_ANSWER" alt="">틀렸습니다! <span class="customQuizRetryTitle" data-string-key="TRY_AGAIN">다시 시도해보세요!</span></h1>
+            </div>
+            <div class="pop_img_type_box">
+                <img src="" class="img_block answerNImage" alt="">
+            </div>
+            <div class="cmm_ok_module">
+                <button type="button" id="btn_pop_confirm" class="modalPopup-close" data-string-key="CONFIRM">확인</button>
+            </div>
+        </div>
+    </div>
+    <!--// modal popup -->
+
+    <!-- full overlay page -->
+    <!-- 성연령별 체크 화면 -->
+    <div class="full_overlay_page attendTarget-area" style="display: none;">
+        <div class="inner_content normal_block">
+            <button type="button" class="pop_closed attendTargetClose" data-string-key="ALL_WINDOW_EXIT">전체 창 종료버튼</button>
+            <dl class="skp_rdo_chk_list">
+                <dt>
+                    <strong class="inner_block"><span data-string-key="WAIT">잠깐만요!</span><img src="../../../resources/img/ico_3d_hand.png" class="ico" alt=""></strong>
+                    <strong class="inner_block" data-string-key="CHECK_PARTICIPATION">참여 대상인지 확인할게요.</strong>
+                </dt>
+                <dd>
+                    <!-- radio &amp; checkbox box -->
+                    <div class="rdo_chk_box">
+                        <h2 data-string-key="GENDER_MSG">성별을 선택해 주세요.</h2>
+                        <div class="row_grd">
+                            <div class="item">
+                                <input type="radio" id="male" class="frm_chk st07 gender" name="sex" value="M" checked>
+                                <label for="male" data-string-key="MALE">남성</label>
+                            </div>
+                            <div class="item">
+                                <input type="radio" id="female" class="frm_chk st07 gender" name="sex" value="F">
+                                <label for="female" data-string-key="FEMALE">여성</label>
+                            </div>
+                        </div>
+                    </div>
+                    <!--// radio &amp; checkbox box -->
+
+                    <!-- radio &amp; checkbox box -->
+                    <div class="rdo_chk_box">
+                        <h2 data-string-key="CHOOSE_AGE">연령대를 선택해 주세요.</h2>
+                        <div class="row_grd">
+                            <div class="item">
+                                <input type="radio" id="age01" class="frm_chk st07 attendAge" name="age" value="1" checked>
+                                <label for="age01" data-string-key="AGE_UNDER_20">20대 미만</label>
+                            </div>
+                            <div class="item">
+                                <input type="radio" id="age02" class="frm_chk st07 attendAge" name="age" value="2">
+                                <label for="age02" data-string-key="AGE_20S">20대</label>
+                            </div>
+                            <div class="item">
+                                <input type="radio" id="age03" class="frm_chk st07 attendAge" name="age" value="3">
+                                <label for="age03" data-string-key="AGE_30S">30대</label>
+                            </div>
+                            <div class="item">
+                                <input type="radio" id="age04" class="frm_chk st07 attendAge" name="age" value="4">
+                                <label for="age04" data-string-key="AGE_40S">40대</label>
+                            </div>
+                            <div class="item">
+                                <input type="radio" id="age05" class="frm_chk st07 attendAge" name="age" value="5">
+                                <label for="age05" data-string-key="AGE_50S">50대</label>
+                            </div>
+                            <div class="item">
+                                <input type="radio" id="age06" class="frm_chk st07 attendAge" name="age" value="6">
+                                <label for="age06" data-string-key="AGE_MORE_60S">60대 이상</label>
+                            </div>
+                        </div>
+                    </div>
+                    <!--// radio &amp; checkbox box -->
+                </dd>
+            </dl>
+        </div>
+        <div class="inner_footer guide_effect">
+            <div class="cmm_ok_module">
+                <button type="button" class="attendTargetCheck" data-string-key="CONFIRM">확인</button>
+            </div>
+        </div>
+    </div>
+    <!--// full overlay page -->
+
+    <!-- full overlay page -->
+    <!-- 경품추첨 요청 화면 -->
+    <div class="full_overlay_page surveyPrize-area" style="display: none;">
+        <div class="inner_content">
+            <div class="msg_img_box">
+                <span class="img_block -gift"><img src="../../../resources/img/img_3d_giftbox.gif" alt=""></span>
+                <h1 data-string-key="PRIZE_DRAW_GUIDE_1" class="prizeDrawGuideTxt1">경품 추첨이 남았어요!</h1>
+                <p class="g_txt" data-string-key="BUTTON_CLICK_GUIDE" class="prizeDrawGuideTxt2">아래 버튼을 클릭해 확인해주세요.</p>
+            </div>
+        </div>
+        <div class="inner_footer">
+            <div class="cmm_ok_module">
+                <button type="button" id="btn_overlay_gift" class="surveyPrize" data-string-key="PRIZE_DRAW">경품 추첨</button>
+            </div>
+        </div>
+    </div>
+    <!--// full overlay page -->
+
+    <!-- full overlay page -->
+    <!-- 경품추첨중 -->
+    <div class="full_overlay_page surveyPrizeIng-area" style="display:none;">
+        <div class="inner_content">
+            <div class="msg_img_box">
+                <span class="img_block -gift"><img src="../../../resources/img/img_3d_giftbox.gif" alt=""></span><!-- 23.02.13 html 수정 -->
+                <h1 class="f_size_down" data-string-key="PRIZE_DRAW_GUIDE_2">경품 추첨중 입니다!</h1><!-- 2023.01.11 : 폰트 사이즈 조정 클래스(f_size_down) 추가 -->
+                <p class="g_txt" data-string-key="PLEASE_WAIT">잠시만 기다려 주세요.</p>
+            </div>
+        </div>
+        <div class="inner_footer">
+        </div>
+    </div>
+    <!--// full overlay page -->
+
+    <!-- full overlay page -->
+    <!-- 차후 분석형에 사용될 퍼블리싱  -->
+    <div class="full_overlay_page" style="display: none;">
+        <div class="inner_content">
+            <div class="msg_img_box">
+                <span class="img_block -find"><img src="../../../resources/img/img_3d_find.gif" class="img_loading" alt=""></span><!-- 23.02.13 html 수정 -->
+                <h1 class="f_size_down" data-string-key="ANALYZING_CHARACTER_TYPE">캐릭터타입을 분석중입니다.</h1><!-- 2023.01.11 : 폰트 사이즈 조정 클래스(f_size_down) 추가 -->
+                <p class="g_txt" data-string-key="PLEASE_WAIT">잠시만 기다려 주세요.</p><!-- 2023.01.11 : 추가된 문구로 인해 p 태그 적용 -->
+            </div>
+        </div>
+        <div class="inner_footer">
+        </div>
+    </div>
+    <!--// full overlay page -->
+
+    <!-- full overlay page -->
+    <!-- 퀴즈형 설문완료 -->
+    <div class="full_overlay_page surveyQuizComplete-area" style="display: none;">
+        <div class="inner_content">
+            <div class="msg_img_box">
+                <span class="img_block -clap"><img src="../../../resources/img/img_3d_clap.gif" alt=""></span>
+                <h1 class="quizText">
+                    <!-- 5개 모두 맞췄어요! -->
+                    <!-- 5개 중 4개 정답! -->
+                    <!-- 아쉽지만 다음에 다시<br>도전해 보세요! -->
+                </h1>
+                <p class="g_txt" data-string-key="BUTTON_CLICK_GUIDE">아래 버튼을 클릭해 확인해주세요.</p>
+            </div>
+        </div>
+        <div class="inner_footer">
+            <div class="cmm_ok_module">
+                <button type="button" id="btn_overlay_confirm" class="surveyComplete" data-string-key="CONFIRM">확인</button>
+            </div>
+        </div>
+    </div>
+    <!--// full overlay page -->
+
+    <!-- full overlay page -->
+    <!-- 퀴즈형 경품추첨 -->
+    <div class="full_overlay_page surveyQuizPrize-area" style="display: none;">
+        <div class="inner_content">
+            <div class="msg_img_box">
+                <span class="img_block -gift"><img src="../../../resources/img/img_3d_giftbox.gif" alt=""></span>
+                <h1 class="quizText"><!--5개 모두 맞췄어요!--></h1>
+                <p class="g_txt other_st prizeDrawGuideTxt1" data-string-key="PRIZE_DRAW_GUIDE_1">경품 추첨이 남았어요!</p>
+            </div>
+        </div>
+        <div class="inner_footer">
+            <div class="foot_txt_box">
+                <p class="g_txt prizeDrawGuideTxt2" data-string-key="BUTTON_CLICK_GUIDE">아래 버튼을 클릭해 확인해주세요.</p>
+            </div>
+            <div class="cmm_ok_module">
+                <button type="button" id="btn_overlay_gift" class="surveyPrize" data-string-key="PRIZE_DRAW">경품 추첨</button>
+            </div>
+        </div>
+    </div>
+    <!--// full overlay page -->
+
+    <!-- full overlay page -->
+    <!-- 설문완료 화면 -->
+    <div class="full_overlay_page surveyComplete-area" style="display: none;">
+        <div class="inner_content">
+            <div class="msg_img_box">
+                <span class="img_block -clap"><img src="../../../resources/img/img_3d_clap.gif" alt=""></span>
+                <h1 data-string-key="THANKYOU_JOIN">참여해 주셔서 감사합니다!</h1>
+                <p class="g_txt" data-string-key="NEW_EVENT_MEET">새로운 이벤트에서 또 만나요.</p>
+            </div>
+        </div>
+        <div class="inner_footer">
+            <div class="cmm_ok_module">
+                <button type="button" id="btn_overlay_confirm" class="surveyComplete" data-string-key="CONFIRM">확인</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- OCB 스토어 별점 남기러 가기 화면 -->
+    <div class="full_overlay_page storeRating-area" style="display: none;">
+        <div class="inner_content">
+            <div class="msg_img_box">
+                <h1>OK캐쉬백 만족도 조사에</h1>
+                <h1>응해주셔서 감사해요!</h1>
+                <p class="g_txt" id="prg_overlay_subtitle">서비스 평점까지 남겨주시면 큰 힘이 돼요!</p>
+                <span class="img_block -rating"><img src="../../../resources/img/img_3d_store_rating.png" alt=""></span>
+            </div>
+        </div>
+        <div class="inner_footer">
+            <p id="prg_overlay_rating" class="g_txt" style="display: none;">스토어 별점을 남겨주세요!</p>
+            <div class="cmm_ok_module">
+                <button type="button" id="btn_overlay_confirm_rating" class="surveyGood outline" style="display: none;">별점 남기러 가기</button>
+                <button type="button" id="btn_overlay_confirm_rating_close" class="surveyComplete outline" style="display: none;">닫기</button>
+            </div>
+        </div>
+    </div>
+    <!--// full overlay page -->
+
+    <!-- modal popup -->
+    <!-- 당첨 팝업 -->
+    <div class="skp_modal_popup prizePopup-area" style="display: none;">
+        <div class="skp_dimmed_layer"></div>
+        <div class="skp_modal_inner">
+            <div class="pop_img_type_box">
+                <img src="" class="img_block winningImageUrl" alt="">
+            </div>
+            <div class="cmm_ok_module">
+                <button type="button" id="btn_pop_confirm" class="prizePopupBtn" data-string-key="CONFIRM">확인</button>
+            </div>
+        </div>
+    </div>
+    <!--// modal popup -->
+
+</div>
+
+
+<!-- modal popup -->
+<div class="skp_modal_popup commonPopup commonPopupSurvey" style="display: none;">
+    <div class="skp_dimmed_layer"></div>
+    <div class="skp_modal_inner no_shadow">
+        <div class="pop_nor_type_box">
+            <h1 class="commonPopupTitle">휴대폰 OS버전 업데이트 후 설문참여가 가능합니다.</h1>
+            <p class="g_txt commonPopupContent">휴대폰 설정에서 OS버전 업데이트 진행해주세요. (안드로이드 6.0이상/iOS 12이상)</p>
+        </div>
+        <div class="cmm_ok_module mini_mode">
+            <button type="button" class="bg_item_alt commonPopupCancel" data-string-key="CANCEL">취소</button>
+            <button type="button" class="commonPopupOk" data-string-key="CONFIRM">확인</button>
+        </div>
+    </div>
+</div>
+<!--// modal popup -->
+
+
+<script id="subjectTemplate" type="text/x-handlebars-template">
+    <div class="content subject-area" data-survey-subject-id="{{surveySubjectId}}" data-answer-result="N">
+        {{#ifvalue imgVideoYn value='Y'}}
+        {{#ifvalue imgVideoRegType value='IMG'}}
+        <div class="skp_img_grp subjectPopupImgList-show">
+            <span class="img_block">
+                {{#if popupImageInfo}}
+                <button type="button" class="btn_more">{{getString 'IMAGE_MORE'}}</button>
+                {{/if}}
+                <img src="{{contentUrl}}" alt="">
+            </span>
+        </div>
+        {{/ifvalue}}
+
+        {{#ifvalue imgVideoRegType value='VIDEO'}}
+        <div class="video_player_box">
+            <iframe id="youtube_sample_iframe"
+              width="100%"
+              src="{{contentUrl}}"
+              frameborder="0"
+              allow="autoplay; fullscreen"
+              allowfullscreen>
+            </iframe>
+        </div>
+        {{/ifvalue}}
+        {{/ifvalue}}
+        <div class="skp_tit_grp">
+            <h1>{{subjectTitle}}</h1>
+            {{#if subjectSubText}}
+            <p class="g_txt">{{subjectSubText}}</p>
+            {{/if}}
+        </div>
+
+        {{#ifvalue subjectExampleType value='CHOICE'}}
+        <!-- 객관식 -->
+            {{#ifvalue exampleChoiceType value='WIDTH'}}
+            <!-- 가로형 -->
+            <ul class="g_list grd_col_type">
+                {{#each exampleInfo}}
+                <li>
+                    <input type="{{#ifvalue ../multipleAnswerYn value='Y'}}checkbox{{else}}radio{{/ifvalue}}"
+                            id="choice{{indexToOrderNoId @index}}" name="mc_group"
+                            class="frm_chk {{#ifvalue ../multipleAnswerYn value='Y'}}st01{{/ifvalue}} exampleInput"
+                            value="{{sort}}">
+                    <label for="choice{{indexToOrderNoId @index}}"><span>{{exampleTitle}}</span></label>
+                </li>
+                {{/each}}
+
+                {{#ifvalue etcOpinionReceiveYn value='Y'}}
+                <li class="one_col_item">
+                    <input type="checkbox" id="frm_chk_etc" name="{{surveySubjectId}}-etc" class="frm_chk st02 etcOpinionReceiveCheckbox">
+                    <label for="frm_chk_etc"><span>{{getString 'ETC'}}</span></label>
+                    <div class="expanded_edit_box customTextareaDiv">
+                        <!-- TODO : textarea에서 입력 완료 후에는 done 클래스 추가 (다시 해당 영역에 터치하여 native keyboard layout 노출 시 반대로 클래스 제거) -->
+                        <textarea cols="90" rows="1" id="textfield" placeholder="{{getString 'ENTER_CONTENT'}}" class="done etcOpinionReceive customTextareaInput" maxlength="5000"></textarea>
+                        <div class="count"><em>0</em> / 5,000</div>
+                    </div>
+                </li>
+                {{/ifvalue}}
+            </ul>
+            {{/ifvalue}}
+
+
+            {{#ifvalue exampleChoiceType value='HEIGHT'}}
+            <!-- 세로형 -->
+            <ul class="g_list">
+                {{#each exampleInfo}}
+                <li>
+                    <input type="{{#ifvalue ../multipleAnswerYn value='Y'}}checkbox{{else}}radio{{/ifvalue}}"
+                        id="choice{{indexToOrderNoId @index}}" name="mc_group"
+                        class="frm_chk {{#ifvalue ../multipleAnswerYn value='Y'}}st01{{/ifvalue}} exampleInput"
+                        value="{{sort}}">
+                    <label for="choice{{indexToOrderNoId @index}}"><span>{{exampleTitle}}</span></label>
+                </li>
+                {{/each}}
+
+                {{#ifvalue etcOpinionReceiveYn value='Y'}}
+                <li>
+                    <input type="radio" id="frm_chk_etc" name="{{surveySubjectId}}-etc" class="frm_chk st02 etcOpinionReceiveCheckbox">
+                    <label for="frm_chk_etc"><span>{{getString 'ETC'}}</span></label>
+                    <div class="expanded_edit_box customTextareaDiv">
+                        <!-- TODO : textarea에서 입력 완료 후에는 done 클래스 추가 (다시 해당 영역에 터치하여 native keyboard layout 노출 시 반대로 클래스 제거) -->
+                        <textarea cols="90" rows="1" id="textfield" placeholder="{{getString 'ENTER_CONTENT'}}" class="done etcOpinionReceive customTextareaInput" maxlength="5000"></textarea>
+                        <div class="count"><em>0</em> / 5,000</div>
+                    </div>
+                </li>
+                {{/ifvalue}}
+            </ul>
+            {{/ifvalue}}
+
+            {{#ifvalue exampleChoiceType value='IMG'}}
+            <!-- 이미지형 -->
+
+            <ul class="g_list grd_photo_type">
+                {{#each exampleInfo}}
+                <li>
+                    <input type="{{#ifvalue ../multipleAnswerYn value='Y'}}checkbox{{else}}radio{{/ifvalue}}"
+                        id="choice{{indexToOrderNoId @index}}" name="mc_group"
+                        class="frm_chk st03 exampleInput"
+                        value="{{sort}}">
+                    <label for="choice{{indexToOrderNoId @index}}">
+                    <span class="img_block"><img src="{{exampleImgUrl}}" alt=""></span>
+                    <span>{{exampleTitle}}</span>
+                    </label>
+                </li>
+                {{/each}}
+            </ul>
+            {{/ifvalue}}
+
+            {{#ifvalue exampleChoiceType value='SCALE'}}
+            <!-- 척도형 -->
+            <div class="point_box_grp">
+                <!-- box port -->
+                <div class="point_box_port">
+                    <h2>{{scaleText}}</h2>
+
+                    {{#ifvalue scaleViewType value='STAR'}}
+                    <!-- 별점 -->
+                    <div class="rating_box">
+                        <form name="rating" method="post" action="">
+                            <fieldset>
+                                <legend>{{getString 'RATING_STAR'}}</legend>
+                                <input type="radio" name="rating" value="5" id="rate01" class="scaleRadio"><label for="rate01">⭐</label>
+                                <input type="radio" name="rating" value="4" id="rate02" class="scaleRadio"><label for="rate02">⭐</label>
+                                <input type="radio" name="rating" value="3" id="rate03" class="scaleRadio"><label for="rate03">⭐</label>
+                                <input type="radio" name="rating" value="2" id="rate04" class="scaleRadio"><label for="rate04">⭐</label>
+                                <input type="radio" name="rating" value="1" id="rate05" class="scaleRadio"><label for="rate05">⭐</label>
+                            </fieldset>
+                        </form>
+                    </div>
+
+                    {{else}}
+                    <div class="box-inner">
+                        {{#each exampleInfo}}
+                        {{#ifvalue ../scaleViewType value='EXPRESSION'}}
+                        <!-- 표정 -->
+                        {{#if @first}}
+                        <div class="item">
+                            <input type="radio" id="worst01" name="points01_group" class="frm_chk st04 scaleRadio" value="{{sort}}">
+                            <label for="worst01">
+                            <span class="img_block"><img src="../../../resources/img/ico_standard01.png" alt=""></span>
+                            <span>{{exampleTitle}}</span>
+                            </label>
+                        </div>
+                        {{/if}}
+
+                        {{#ifvalue ../exampleCount value=3}}
+                            {{#ifvalue @index value=1}}
+                            <div class="item">
+                                <input type="radio" id="not_bad01" name="points01_group" class="frm_chk st04 scaleRadio" value="{{sort}}">
+                                <label for="not_bad01">
+                                <span class="img_block"><img src="../../../resources/img/ico_standard03.png" alt=""></span>
+                                <span>{{exampleTitle}}</span>
+                                </label>
+                            </div>
+                            {{/ifvalue}}
+                        {{/ifvalue}}
+
+                        {{#ifvalue ../exampleCount value=4}}
+                            {{#ifvalue @index value=1}}
+                            <div class="item">
+                                <input type="radio" id="bad01" name="points01_group" class="frm_chk st04 scaleRadio" value="{{sort}}">
+                                <label for="bad01">
+                                <span class="img_block"><img src="../../../resources/img/ico_standard02.png" alt=""></span>
+                                <span>{{exampleTitle}}</span>
+                                </label>
+                            </div>
+                            {{/ifvalue}}
+
+                            {{#ifvalue @index value=2}}
+                            <div class="item">
+                                <input type="radio" id="good01" name="points01_group" class="frm_chk st04 scaleRadio" value="{{sort}}">
+                                <label for="good01">
+                                <span class="img_block"><img src="../../../resources/img/ico_standard04.png" alt=""></span>
+                                <span>{{exampleTitle}}</span>
+                                </label>
+                            </div>
+                            {{/ifvalue}}
+                        {{/ifvalue}}
+
+                        {{#ifvalue ../exampleCount value=5}}
+                            {{#ifvalue @index value=1}}
+                            <div class="item">
+                                <input type="radio" id="bad01" name="points01_group" class="frm_chk st04 scaleRadio" value="{{sort}}">
+                                <label for="bad01">
+                                <span class="img_block"><img src="../../../resources/img/ico_standard02.png" alt=""></span>
+                                <span>{{exampleTitle}}</span>
+                                </label>
+                            </div>
+                            {{/ifvalue}}
+
+                            {{#ifvalue @index value=2}}
+                            <div class="item">
+                                <input type="radio" id="not_bad01" name="points01_group" class="frm_chk st04 scaleRadio" value="{{sort}}">
+                                <label for="not_bad01">
+                                <span class="img_block"><img src="../../../resources/img/ico_standard03.png" alt=""></span>
+                                <span>{{exampleTitle}}</span>
+                                </label>
+                            </div>
+                            {{/ifvalue}}
+
+                            {{#ifvalue @index value=3}}
+                            <div class="item">
+                                <input type="radio" id="good01" name="points01_group" class="frm_chk st04 scaleRadio" value="{{sort}}">
+                                <label for="good01">
+                                <span class="img_block"><img src="../../../resources/img/ico_standard04.png" alt=""></span>
+                                <span>{{exampleTitle}}</span>
+                                </label>
+                            </div>
+                            {{/ifvalue}}
+                        {{/ifvalue}}
+
+                        {{#if @last}}
+                        <div class="item">
+                            <input type="radio" id="very_good01" name="points01_group" class="frm_chk st04 scaleRadio" value="{{sort}}">
+                            <label for="very_good01">
+                            <span class="img_block"><img src="../../../resources/img/ico_standard05.png" alt=""></span>
+                            <span>{{exampleTitle}}</span>
+                            </label>
+                        </div>
+                        {{/if}}
+                        {{/ifvalue}}
+
+                        {{#ifvalue ../scaleViewType value='BASIC'}}
+                        <!-- 기본 - 이 부분은 ID  를 변경함. -->
+                        <div class="item">
+                            <input type="radio" id="worst04-{{@index}}" name="points04_group" class="frm_chk st05 scaleRadio" value="{{sort}}">
+                            <label for="worst04-{{@index}}">
+                            <span>{{exampleTitle}}</span>
+                            </label>
+                        </div>
+                        {{/ifvalue}}
+
+                        {{/each}}
+                    </div>
+
+                    {{/ifvalue}}
+                </dev>
+            </div>
+
+            {{/ifvalue}}
+
+            {{#ifvalue exampleChoiceType value='OX'}}
+            <!-- OX형 -->
+
+            <div class="ox_choose_box">
+                <div class="item">
+                    <button type="button" class="btn_o btn_ox" data-sort="1">O</button>
+                </div>
+                <div class="item">
+                    <button type="button" class="btn_x btn_ox" data-sort="2">X</button>
+                </div>
+            </div>
+
+
+            {{/ifvalue}}
+
+
+        {{else}}
+        <!-- 주관식 -->
+
+        <div class="sol_exp_edit_box {{#ifvalue customEventLogicalType value='QUIZ'}}no_count_type{{/ifvalue}} customTextareaDiv">
+            <!-- TODO : textarea에서 입력 완료 후에는 done 클래스 추가 (다시 해당 영역에 터치하여 native keyboard layout 노출 시 반대로 클래스 제거) -->
+            <textarea cols="90" rows="1" id="textfield" placeholder="{{getString 'ENTER_ANSWER'}}" class="done questionAnswer customTextareaInput" maxlength="5000"></textarea>
+
+            {{#ifvalue customEventLogicalType value='SURVEY'}}
+            <div class="count"><em>0</em> / 5,000</div>
+            {{/ifvalue}}
+        </div>
+
+
+        {{/ifvalue}}
+    </div>
+</script>
+
+<script id="footerTemplate" type="text/x-handlebars-template">
+
+    {{#ifvalue customEventLogicalType value='QUIZ'}}
+
+    {{#if hintImgYn}}
+    <div class="sp_btn_module">
+        <button type="button" class="hintBtn"><img src="../../../resources/img/ico_3d_hand02.png" class="ico" alt="">{{getString 'HINT'}}</button>
+    </div>
+    {{/if}}
+
+    {{else}}
+
+    {{#ifvalue multipleAnswerYn value='Y'}}
+    <p class="tiny_msg">{{getString 'MULTIPLE CHOICES_MAXIMUM' this.multipleAnswerCount}}</p>
+    {{/ifvalue}}
+
+{{/ifvalue}}
+
+
+    <div class="cmm_ok_module">
+        <button type="button" id="btn_ok_next" disabled>
+        {{#ifvalue customIsLast value=true}}{{getString 'DONE'}}{{else}}{{#ifvalue customEventLogicalType value='QUIZ'}}{{getString 'CHECK_ANSWER'}}{{else}}{{getString 'NEXT'}}{{/ifvalue}}{{/ifvalue}}
+        </button>
+    </div>
+</script>
+
+<script id="subjectPopupImgTemplate" type="text/x-handlebars-template">
+    {{#each this}}
+    <div class="swiper-slide"><img src="{{popupImgUrl}}" class="img-block" alt=""></div>
+    {{/each}}
+</script>
+
+
+
+<script src="//t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
+<script src="//developers.kakao.com/sdk/js/kakao.min.js"></script>
+
+<script type="text/javascript" src="https://hybrid.okcashbag.com/common/js/app/OcbiOSJS.js?ver=6.4.3"></script>
+<script type="text/javascript" src="https://hybrid.okcashbag.com/common/js/app/OcbApplicationJS.js"></script>
+<script type="text/javascript" src="https://hybrid.okcashbag.com/common/js/app/OcbiOSTitleViewJS.js"></script>
+
+<!-- build:js(./) /resources/js/web-event.surveygo.script.min.js -->
+<script src="/resources/components/jquery/dist/jquery.js?timestamp=20250114_163222"></script>
+<script src="/resources/components/jquery-ui/ui/jquery-ui.js?timestamp=20250114_163222"></script>
+<script src="/resources/components/handlebars/handlebars.js?timestamp=20250114_163222"></script>
+<script src="/resources/components/jquery-form/jquery.form.js?timestamp=20250114_163222"></script>
+<script src="/resources/common/jstorage.js?timestamp=20250114_163222"></script>
+<script src="/resources/common/jquery-json/jquery-json.js?timestamp=20250114_163222"></script>
+<script src="/resources/js/pages/strings/strings-de.js?timestamp=20250114_163222"></script>
+<script src="/resources/js/pages/strings/strings-en.js?timestamp=20250114_163222"></script>
+<script src="/resources/js/pages/strings/strings-ja.js?timestamp=20250114_163222"></script>
+<script src="/resources/js/pages/strings/strings-ko.js?timestamp=20250114_163222"></script>
+<script src="/resources/js/pages/strings/strings-th.js?timestamp=20250114_163222"></script>
+<script src="/resources/js/pages/strings/strings-zh-cn.js?timestamp=20250114_163222"></script>
+<script src="/resources/js/pages/strings/strings.js?timestamp=20250114_163222"></script>
+<script src="/resources/js/pages/web-event/event-common.js?timestamp=20250114_163222"></script>
+<script src="/resources/js/pages/stamp/stamp-common.js?timestamp=20250114_163222"></script>
+<script src="/resources/js/pages/web-event/jquery-barcode.js?timestamp=20250114_163222"></script>
+
+<script src="/resources/common/util.js?timestamp=20250114_163222"></script>
+<!-- endbuild -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+<!--<script src="https://unpkg.com/autosize@5.0.2/dist/autosize.min.js"></script>-->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js" integrity="sha512-E8QSvWZ0eCLGk4km3hxSsNmGWbLtSCSUcewDQPQWZF6pEU8GlT8a5fF32wOl1i8ftdMhssTrF/OhyGWwonTcXA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="/resources/js/pages/web-event/autosize.min.js?timestamp=20250114_163222"></script>
+
+    <script src="/resources/js/pages/web-event/survey-go/survey-go.js?timestamp=20250114_163222"></script>
+    <script src="/resources/js/pages/web-event/ocb.js?timestamp=20250114_163222"></script>
+
+
+</body>
+</html>

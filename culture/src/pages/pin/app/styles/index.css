@@ -1,0 +1,223 @@
+@import url('./app.css');
+@import url('./animation.css');
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
+
+body {
+  overflow-x: hidden;
+}
+
+*,
+html,
+body,
+div {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  touch-action: pan-y;
+}
+p {
+  line-height: 20px;
+}
+
+ul,
+ol,
+li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+img {
+  margin: 0;
+  padding: 0;
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+input {
+  margin: 0;
+  padding: 0;
+}
+button {
+  -webkit-tap-highlight-color: transparent;
+
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  border: none;
+  background: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  outline: none;
+}
+button:focus {
+  outline: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+p {
+  white-space: pre-line;
+}
+input {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  outline: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+input,
+textarea,
+select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  border-radius: 0;
+}
+
+.scroll::-webkit-scrollbar {
+  display: none;
+}
+.scroll {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+input:focus {
+  outline: none;
+}
+
+input::-webkit-input-placeholder {
+  color: inherit;
+  opacity: 0.5;
+}
+
+input::-moz-placeholder {
+  color: inherit;
+  opacity: 0.5;
+}
+
+input:-ms-input-placeholder {
+  color: inherit;
+  opacity: 0.5;
+}
+
+input::placeholder {
+  color: inherit;
+  opacity: 0.5;
+}
+video {
+  outline: none;
+  border: none;
+}
+
+video::-webkit-media-controls-fullscreen-button,
+video::-webkit-media-controls-play-button,
+video::-webkit-media-controls-timeline,
+video::-webkit-media-controls-current-time-display,
+video::-webkit-media-controls-time-remaining-display,
+video::-webkit-media-controls-mute-button,
+video::-webkit-media-controls-volume-slider {
+  display: none;
+}
+textarea {
+  margin: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  resize: none;
+  background: none;
+  box-shadow: none;
+  font: inherit;
+  color: inherit;
+}
+
+.block::after {
+  content: 'AR의 정상적인 활용을 위해 단말기의 OS 업데이트가 필요합니다. 업데이트후 다시 이용해 주세요.';
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.9);
+  color: white;
+  font-size: 20px;
+  z-index: 9999;
+  white-space: pre-wrap;
+}
+p {
+  text-align: center;
+}
+
+:root {
+  --color-blue: #5569b2;
+  --color-red: #ae2224;
+}
+
+@media screen and (orientation: landscape) and (aspect-ratio > 0.7) {
+  body::after {
+    content: '가로 모드는 지원하지 않습니다.';
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.9);
+    color: white;
+    font-size: 20px;
+    z-index: 9999;
+    white-space: pre-wrap;
+  }
+}
+
+.user-marker-container {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  animation: ping-animation 1.5s infinite;
+  box-shadow: 2px 2px 2px rgba(254, 254, 254, 0.9);
+  opacity: 0.4;
+  z-index: 2;
+}
+.user-marker {
+  width: 16px;
+  height: 16px;
+  background-color: #3f5dff;
+  border-radius: 50%;
+  box-shadow: 0px 2px 5px rgba(118, 118, 121, 0.3);
+}
+
+@keyframes ping-animation {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  75% {
+    transform: scale(1.1);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

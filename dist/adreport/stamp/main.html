@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <meta http-equiv="CACHE-CONTROL" content="NO-CACHE">
+    <meta name="viewport" content="user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, width=device-width, viewport-fit=cover">
+	<meta name="format-detection" content="telephone=no">
+    <title id="eventTitle">시럽 스탬프 이벤트</title>
+    
+    <!-- build:css(./) /resources/css/stamp.event.style.min.css -->
+    <link data="a" rel="stylesheet" href="/resources/css/stamp.css?timestamp=20250114_163222">
+    <!-- endbuild -->
+
+</head>
+
+<body>
+
+<input type="hidden" id="attendCodeWrongCnt" value="0">
+
+<div id="wrap" class="wrap allArea" style="display: none;">
+    <!-- header -->
+    <header id="header" class="header">
+        <h1 class="heading"></h1>
+    </header>
+    <!-- //header -->
+
+    <!-- [D] 페이지별 클래스 적용 .*_page -->
+    <main class="event_page eventArea" style=""> <!-- [D]{admin-custom} 배경색 -->
+        <div class="event_content">
+            <img class="c_img stpBgImgUrl" src="">
+        </div>
+
+        <!-- event_buttons / event_banners /event_notice -->
+        <div class="event_buttons">
+            <button type="button" class="btn_solid_primary -lg mainBtn" style="display:none;"></button> <!-- [D]{admin-custom} 텍스트컬러 / 배경컬러 -->
+        </div>
+
+        <!-- //event_buttons / event_banners /event_notice -->
+    </main>
+
+    <a href="#wrap" class="btn_go_top"><span class="g_ir">화면 최상단으로 이동</span></a>
+
+    <!-- [D] .content 에 페이지별 클래스 적용 .*_page -->
+    <main class="content blank_page readyArea" style="display:none;">
+        <!-- c_guide -->
+        <div class="c_guide">
+            <span class="ico_none not_done"></span>
+            <p class="guide_dsc">서비스 준비중입니다.</p>
+            <p class="guide_dsc_sub">잠시만 기다려 주세요.</p>
+        </div>
+        <!-- //c_guide -->
+    </main>
+
+    <!-- [D] .content 에 페이지별 클래스 적용 .*_page -->
+    <main class="content blank_page endArea" style="display: none;">
+        <!-- c_guide -->
+        <div class="c_guide">
+            <span class="ico_none not_service"></span>
+            <p class="guide_dsc">서비스가 종료되었습니다.</p>
+            <p class="guide_dsc_sub">
+                당첨 및 경품수령 관련 문의는<br>
+                <a href="mailto:playar_cs@skplanet.com" class="txt_primary">playar_cs@skplanet.com</a>으로 문의해주세요.
+            </p>
+        </div>
+        <!-- //c_guide -->
+    </main>
+
+    <!-- footer -->
+    <footer class="footer">
+        <p class="service_logo"><span class="g_ir">playAR</span></p>
+        <p class="footer_links">
+            <a href="/web-event/event-terms.html?eventType=AR" class="footer_link">서비스이용약관</a>
+            <a href="/web-event/event-privacy.html?eventType=AR" class="footer_link txt_primary"><strong>개인정보처리방침</strong></a>
+            <a href="https://www.skplanet.com/etc/legal02" class="footer_link">위치기반서비스이용약관</a>
+        </p>
+        <p class="footer_contact">고객이용문의 playar_cs@skplanet.com</p>
+        <p class="copyright">&copy; 2021 SK Planet. ALL RIGHT RESERVED</p>
+    </footer>
+    <!-- //footer -->
+</div>
+
+<script id="eventHtmlTemplate" type="text/x-handlebars-template">
+    {{#each this}}
+    {{#ifvalue htmlType value='IMAGE'}}
+    <div class="event_notice">
+        <img src="{{htmlImageUrl}}" class="c_img"> <!-- [D]{admin-custom} 전경이미지 -->
+    </div>
+    {{/ifvalue}}
+
+    {{#ifvalue htmlType value='BUTTON'}}
+    <div class="event_buttons">
+        <button type="button" class="btn_solid_primary -lg htmlButton"
+            style="background-color:{{#ifvalue htmlButtonColorAssignType value='BASIC'}}#000000{{/ifvalue}}
+            {{#ifvalue htmlButtonColorAssignType value='ASSIGN'}}
+                {{#ifvalue htmlButtonColorInputType value='HEX'}}{{htmlButtonColorHex}}{{/ifvalue}}
+                {{#ifvalue htmlButtonColorInputType value='RGB'}}
+                    rgb({{htmlButtonColorRed}}, {{htmlButtonColorGreen}}, {{htmlButtonColorBlue}})
+                {{/ifvalue}}
+            {{/ifvalue}};
+            color:{{#ifvalue htmlButtonTextColorAssignType value='BASIC'}} #FFFFFF;{{/ifvalue}}
+            {{#ifvalue htmlButtonTextColorAssignType value='ASSIGN'}}
+                {{#ifvalue htmlButtonTextColorInputType value='HEX'}}
+                    {{htmlButtonTextColorHex}};
+                {{/ifvalue}}
+                {{#ifvalue htmlButtonTextColorInputType value='RGB'}}
+                    rgb({{htmlButtonTextColorRed}}, {{htmlButtonTextColorGreen}}, {{htmlButtonTextColorBlue}});
+                {{/ifvalue}}
+            {{/ifvalue}};
+            "
+            data-html-type="{{htmlType}}" data-html-button-type="{{htmlButtonType}}"
+            data-html-button-target-url="{{htmlButtonTargetUrl}}"
+            >{{htmlButtonText}}</button>
+    </div>
+    {{/ifvalue}}
+
+    {{#ifvalue htmlType value='SHARE'}}
+    <div class="event_banners">
+        <img src="{{htmlShareButtonImageUrl}}" class="c_img share" data-kakao-share-thumbnail-url="{{kakaoShareThumbnailUrl}}" data-kakao-share-contents="{{kakaoShareContents}}">
+    </div>
+    {{/ifvalue}}
+
+    {{/each}}
+</script>
+
+<!-- 공통 팝업 -->
+<!-- modal dialog -->
+<!-- 기본 알림 팝업 -->
+<div id="deletePlzId_dialog" class="modal modal_dialog commonPopup" role="dialog" style="display: none;">
+	<div class="modal_wrap">
+		<div class="modal_body" role="document">
+			<div class="dialog_wrap">
+				<p class="dialog_title commonPopupTitle">
+				</p>
+				<p class="dialog_dsc commonPopupContent">
+					당첨 정보 입력이 완료되었습니다. 자세한 수령 일정은 이벤트 안내를 참고해 주세요.
+				</p>
+			</div>
+			<div class="dialog_footer">
+				<div class="modal_btn_area">
+                    <button type="button" class="btn_solid_default commonPopupCancel" >취소</button>
+					<button type="button" class="btn_solid_primary commonPopupOk" >확인</button>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="dimmed"></div>
+</div>
+<!-- //modal dialog -->
+
+<!-- modal 참여번호 인증 -->
+<div class="modal modal_certif active attendCodePopup" role="dialog" style="display: none">
+    <div class="modal_wrap">
+        <!-- modal_body -->
+        <div class="modal_body" role="document">
+            <div class="modal_header">
+                <h2 class="modal_title">참여를 위해 참여번호 확인이 필요해요.</h2>
+            </div>
+
+            <!-- modal content -->
+            <div class="modal_content">
+
+                <div class="form_group">
+                    <!-- [D] .c_input_underline + { 강조 .-spot / 부적합 .invalid } -->
+                    <span class="c_input_underline -spot attendCodeInputArea">
+						<input type="text" id="attendCode" placeholder="참여번호 입력" title="참여번호 입력" value="" class="input attendCodeInput">
+					</span>
+                </div>
+            </div>
+            <!-- //modal content -->
+
+            <div class="modal_footer">
+                <p class="dsc_warning attendCodeError" style="display:none;"><em>참여코드가 틀립니다. <br>다시 확인 후 입력해주세요.</em></p>
+                <div class="modal_btn_area">
+                    <button type="button" class="btn_solid_primary attendCodeOk" disabled>입력 완료</button>
+                </div>
+            </div>
+
+            <button type="button" class="btn_close_modal"><span class="g_ir">팝업 닫기</span></button>
+        </div>
+        <!-- //modal_body -->
+    </div>
+    <div class="dimmed"></div>
+</div>
+<!-- //modal 참여번호 인증 -->
+
+<!-- modal 휴대폰인증 -->
+<div class="modal modal_certif active" role="dialog" id="smsAuthPopupSection" style="display:none;" data-popup-type="STAMP">
+    <div class="modal_wrap">
+
+        <!-- modal_body -->
+        <div class="modal_body" role="document">
+            <div class="modal_header">
+                <h2 class="modal_title" id="l_smsPopupTitme"></h2>
+            </div>
+
+            <!-- modal content -->
+            <div class="modal_content">
+
+                <div class="form_group">
+                    <!-- [D] .c_input_underline + { 강조 .-spot / 부적합 .invalid } -->
+                    <span class="c_input_underline">
+						<input type="text" id="mdn" placeholder="‘-’없이 숫자만 입력" title="휴대폰 번호 입력" value="01076549876" class="input only-number">
+						<span class="input_side">
+							<!-- [D] .btn_* + { 강조 .spot } -->
+							<button type="button" id="sendSmsBtn" class="btn_default -sm btn_cert">인증요청</button>
+						</span>
+					</span>
+                </div>
+
+                <div class="form_group" id="smsAuthRow" style="display: none;">
+                    <!-- [D] .c_input_underline + { 강조 .-spot / 부적합 .invalid } -->
+                    <span class="c_input_underline -spot">
+						<input type="text" id="checkPhoneNumber" placeholder="인증번호입력" title="인증번호 입력" value="" class="input only-number">
+						<span class="input_side">
+							<em class="time" id="smsLimitMinute">02:11</em>
+						</span>
+					</span>
+                </div>
+                <!-- [D] .form_msg + { 부적합 .invalid / 활성화 .active } -->
+                <p class="form_msg invalid active" id="smsAuthErroCountMent">인증번호가 일치하지 않아요 (1/5)</p>
+
+            </div>
+            <!-- //modal content -->
+
+            <div class="modal_footer">
+                <p class="dsc_warning" id="smsErrorMsg" style="display: none;"><em>입력 시간이 초과됐어요. <br>인증번호를 다시 요청해 주세요</em></p>
+                <div class="modal_btn_area">
+                    <button type="button" class="btn_solid_primary" id="confirmSmsCodeBtn">본인인증 완료</button>
+                </div>
+            </div>
+
+            <button type="button" class="btn_close_modal"><span class="g_ir">팝업 닫기</span></button>
+        </div>
+        <!-- //modal_body -->
+    </div>
+    <div class="dimmed"></div>
+</div>
+<!-- //modal 휴대폰인증 -->
+
+<!-- modal 로딩중 -->
+<div class="modal modal_loading active geoLocationLoading" style="display:none;" role="dialog">
+    <div class="modal_wrap">
+        <!-- modal_loading_cont -->
+        <div class="modal_loading_cont">
+            <!-- c_guide -->
+            <div class="c_guide">
+                <span class="ico_none not_done -sm"></span>
+            </div>
+            <!-- //c_guide -->
+
+        </div>
+        <!-- //modal_loading_cont -->
+    </div>
+    <div class="dimmed"></div>
+</div>
+<!-- //modal 로딩중 -->
+<!-- //공통 팝업 -->
+
+
+<script src="//t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
+<script src="//developers.kakao.com/sdk/js/kakao.min.js"></script>
+
+<script type="text/javascript" src="https://hybrid.okcashbag.com/common/js/app/OcbiOSJS.js?ver=6.4.3"></script>
+<script type="text/javascript" src="https://hybrid.okcashbag.com/common/js/app/OcbApplicationJS.js"></script>
+<script type="text/javascript" src="https://hybrid.okcashbag.com/common/js/app/OcbiOSTitleViewJS.js"></script>
+
+<!-- build:js(./) /resources/js/stamp.event.script.min.js -->
+<script src="/resources/components/jquery/dist/jquery.js?timestamp=20250114_163222"></script>
+<script src="/resources/components/handlebars/handlebars.js?timestamp=20250114_163222"></script>
+<script src="/resources/components/jquery-form/jquery.form.js?timestamp=20250114_163222"></script>
+<script src="/resources/common/jstorage.js?timestamp=20250114_163222"></script>
+<script src="/resources/common/jquery-json/jquery-json.js?timestamp=20250114_163222"></script>
+<script src="/resources/js/pages/strings/strings-de.js?timestamp=20250114_163222"></script>
+<script src="/resources/js/pages/strings/strings-en.js?timestamp=20250114_163222"></script>
+<script src="/resources/js/pages/strings/strings-ja.js?timestamp=20250114_163222"></script>
+<script src="/resources/js/pages/strings/strings-ko.js?timestamp=20250114_163222"></script>
+<script src="/resources/js/pages/strings/strings-th.js?timestamp=20250114_163222"></script>
+<script src="/resources/js/pages/strings/strings-zh-cn.js?timestamp=20250114_163222"></script>
+<script src="/resources/js/pages/strings/strings.js?timestamp=20250114_163222"></script>
+<script src="/resources/js/pages/web-event/event-common.js?timestamp=20250114_163222"></script>
+<script src="/resources/js/pages/stamp/stamp-common.js?timestamp=20250114_163222"></script>
+<script src="/resources/js/pages/web-event/jquery-barcode.js?timestamp=20250114_163222"></script>
+<script src="/resources/common/util.js?timestamp=20250114_163222"></script>
+<script src="/resources/common/swiper-bundle.min.js?timestamp=20250114_163222"></script>
+<!-- endbuild -->
+<script src="https://unpkg.com/swiper@8/swiper-bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js" integrity="sha512-E8QSvWZ0eCLGk4km3hxSsNmGWbLtSCSUcewDQPQWZF6pEU8GlT8a5fF32wOl1i8ftdMhssTrF/OhyGWwonTcXA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <script src="/resources/js/pages/stamp/stamp-main.js?timestamp=20250114_163222"></script>
+
+</body>
+</html>

@@ -1,0 +1,211 @@
+@import url('./app.css');
+@import url('./animation.css');
+@import url('./font.css');
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
+
+html {
+  font-size: 16px;
+  line-height: 1.375rem;
+}
+body {
+  overflow-x: hidden;
+}
+
+*,
+body,
+html,
+div,
+p {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Pretendard', sans-serif;
+  line-height: 1.375rem;
+}
+
+body,
+html {
+  height: 100%;
+  width: 100%;
+}
+
+ul,
+ol,
+li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+img {
+  margin: 0;
+  padding: 0;
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+input {
+  margin: 0;
+  padding: 0;
+}
+button {
+  -webkit-tap-highlight-color: transparent;
+
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  border: none;
+  background: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  outline: none;
+}
+button:focus {
+  outline: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+p {
+  white-space: pre-line;
+}
+input {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  outline: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+input,
+textarea,
+select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  border-radius: 0;
+}
+
+.scroll::-webkit-scrollbar {
+  display: none;
+}
+.scroll {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+input:focus {
+  outline: none;
+}
+
+input::-webkit-input-placeholder {
+  color: inherit;
+  opacity: 0.5;
+}
+
+input::-moz-placeholder {
+  color: inherit;
+  opacity: 0.5;
+}
+
+input:-ms-input-placeholder {
+  color: inherit;
+  opacity: 0.5;
+}
+
+input::placeholder {
+  color: inherit;
+  opacity: 0.5;
+}
+video {
+  outline: none;
+  border: none;
+}
+
+video::-webkit-media-controls-fullscreen-button,
+video::-webkit-media-controls-play-button,
+video::-webkit-media-controls-timeline,
+video::-webkit-media-controls-current-time-display,
+video::-webkit-media-controls-time-remaining-display,
+video::-webkit-media-controls-mute-button,
+video::-webkit-media-controls-volume-slider {
+  display: none;
+}
+textarea {
+  margin: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  resize: none;
+  background: none;
+  box-shadow: none;
+  font: inherit;
+  color: inherit;
+}
+
+.block::after {
+  content: 'AR의 정상적인 활용을 위해 단말기의 OS 업데이트가 필요합니다. 업데이트후 다시 이용해 주세요.';
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.9);
+  color: white;
+  font-size: 20px;
+  z-index: 9999;
+  white-space: pre-wrap;
+}
+
+:root {
+  --color-black: #10181f;
+  --color-dark-40: #3a3a3a;
+  --color-dark-30: #6f6f6f;
+  --color-dark-20: #929292;
+  --color-dark-10: #b2b2b2;
+  --color-light-40: #d2d2d2;
+  --color-light-30: #e2e2e2;
+  --color-light-20: #f2f2f2;
+  --color-light-10: #f8f8f8;
+  --color-white: #fefefe;
+  --color-blue-main: #034c81;
+  --color-blue-light: #edf6ff;
+  --color-primary-100: #c2f6af;
+  --color-primary-200: #a8f28c;
+  --color-primary-300: #a8f28c;
+  --color-primary-400: #91ed6f;
+  --color-primary-500: #7ae853;
+  --color-primary-900: #008825;
+}
+
+@media screen and (orientation: landscape) and (aspect-ratio > 0.7) {
+  body::after {
+    content: '가로 모드는 지원하지 않습니다.';
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.9);
+    color: white;
+    font-size: 20px;
+    z-index: 9999;
+    white-space: pre-wrap;
+  }
+}

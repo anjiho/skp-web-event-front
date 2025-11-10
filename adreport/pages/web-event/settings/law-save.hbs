@@ -1,0 +1,76 @@
+---
+layout: default-editor.hbs
+title: WEB-AR 약관및 개인정보 처리방침 입력 페이지
+jsfile:
+- pages/web-event/settings/law-save
+---
+<div class="container_wrap">
+    <div id="container" class="container">
+        <div class="content_wrap">
+            <div class="content" style="margin-left: 500px;">
+
+                <div class="statistics_wrap" style="width: 650px;">
+
+                    <div class="sta_wrap">
+                        <div class="period_ctrl_box" style="width: 600px;">
+                            <div class="row">
+                                <div class="item">
+                                    <div class="period">
+                                        <div class="input_box">
+                                            <span class="period_title">법적종류</span>
+                                            <div class="input_period">
+                                                {{!-- <div class="input_wrap start_date"> --}}
+                                                    <select id="selLawType" class="period_date" style="height: 35px; width:160px; text-align:center" onchange="$.searchLawType(this.value)">
+                                                        <option value="">선택</option>
+                                                        <option value="TERMS">서비스이용약관</option>
+                                                        <option value="PRIVACY">개인정보처리방침</option>
+                                                    </select>
+                                                {{!-- </div> --}}
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="period">
+                                        <div class="input_box">
+                                            <span class="period_title">시작일</span>
+                                            <div class="input_period">
+                                                <div class="input_wrap start_date">
+                                                    <input type="text" class="period_date" id="datepicker" maxlength="8" title="조회일">
+                                                    <!-- 캘린더 -->
+                                                    <div class="popup_calendar hidden"><!-- 숨김시 hidden class 추가-->
+                                                    </div>
+                                                    <!-- // 캘린더 -->
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="period">
+                                        <div class="input_box">
+                                            <span class="period_title">종료일</span>
+                                            <div class="input_period">
+                                                <div class="input_wrap start_date">
+                                                    <input type="text" class="period_date" id="datepicker2" maxlength="8" title="조회일">
+                                                    <!-- 캘린더 -->
+                                                    <div class="popup_calendar hidden"><!-- 숨김시 hidden class 추가-->
+                                                    </div>
+                                                    <!-- // 캘린더 -->
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sta_wrap">
+                        <div id="summernote"></div>
+                    </div>
+                    <div class="sta_wrap">
+                        <button class="btn" onclick="$.saveLawInfo()">신규저장</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

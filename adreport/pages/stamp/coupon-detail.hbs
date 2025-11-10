@@ -1,0 +1,96 @@
+---
+layout: default-stamp.hbs
+title: 쿠폰 상세
+jsfile:
+- pages/stamp/coupon-detail
+- pages/web-event/ocb
+---
+<div id="wrap" class="wrap">
+		<!-- header -->
+	<header id="header" class="header">
+		<button type="button" class="btn_back" onclick="javascript:is.historyBack()">
+			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" style=""> <!-- [D] {pan-custom} 버튼 색 수정 시 fill의 값을 수정 -->
+				<path fill-rule="evenodd" clip-rule="evenodd" d="M14.1176 18.1777L20.975 11.5777L19.575 10.1777L11.575 18.1777L19.575 26.1777L20.975 24.7777L14.1176 18.1777Z"/>
+			</svg>
+			<span class="g_ir">이전 페이지</span> 
+		</button>
+	</header>
+	<!-- //header -->
+
+	<!-- [D] .content 에 페이지별 클래스 적용 .*_page -->
+	<main class="content coupon_page" id="main">
+		<script id="couponDetailTemplate" type="text/x-handlebars-template">
+		<!-- page_header -->
+		<div class="page_header">
+			<h2 class="page_heading -sm">
+				\{{this.couponDetailInfo.productName}}
+			</h2>
+		</div>
+		<!-- //page_header -->
+		<!-- coupon_area -->
+		<div class="coupon_area">
+			\{{#ifvalue this.couponDetailInfo.isUse value=false}}
+			<div class="img"><img src="\{{this.couponDetailInfo.stpPanCouponActiveUrl}}" alt="\{{this.couponDetailInfo.productName}}"></div>
+			\{{/ifvalue}}
+			\{{#ifvalue this.couponDetailInfo.isUse value=true}}
+			<div class="img"><img src="\{{this.couponDetailInfo.stpPanCouponInActiveUrl}}" alt="\{{this.couponDetailInfo.productName}}"></div>
+			\{{/ifvalue}}
+		</div>
+		<!-- //coupon_area -->
+		
+		<!-- coupon_serial_area -->
+		<div class="coupon_serial_area">
+			<h3 class="sub_title">당첨 쿠폰 번호</h3>
+			\{{#ifvalue this.couponDetailInfo.repositoryBarcodeViewYn value='Y'}}
+            <div class="barcode_area">
+				{{!-- <img src="" alt=""> --}}
+				<div id="barcodeImg" style="margin: auto;"></div>
+			</div>
+			\{{/ifvalue}}
+			\{{#ifvalue this.couponDetailInfo.repositoryRandomViewYn value='Y'}}
+				<i class="serial_area">\{{this.couponDetailInfo.couponCode}}</i>
+			\{{/ifvalue}}
+		</div>
+		<!-- //coupon_serial_area -->
+		<!-- coupon_btn -->
+		\{{#iflarger this.couponDetailInfo.couponRepositoryButtonList.length value=0}}
+		\{{#each this.couponDetailInfo.couponRepositoryButtonList}}
+		<div class="coupon_detail_btns">
+			<button type="button" class="\{{#ifNotMatchValue repositoryButtonType value='COPY'}}  btn_solid_primary -lg \{{/ifNotMatchValue}} \{{#ifvalue repositoryButtonType value='COPY'}} btn_primary -lg \{{/ifvalue}}" id="\{{{ repositoryBtnId repositoryButtonType }}}" data-coupon-id="\{{../couponDetailInfo.nftCouponId}}"  data-target-url="\{{repositoryButtonTargetUrl}}"   \{{#ifvalue ../couponDetailInfo.isUse value=true}} \{{#ifvalue repositoryButtonType value='CONFIRM'}} disabled \{{/ifvalue}} \{{/ifvalue}}>
+			\{{#ifvalue ../couponDetailInfo.isUse value=true}} 
+				\{{#ifvalue repositoryButtonType value='CONFIRM'}} 수령완료 \{{/ifvalue}}
+				\{{#ifNotMatchValue repositoryButtonType value='CONFIRM'}} \{{repositoryButtonText}} \{{/ifNotMatchValue}}
+			\{{/ifvalue}}
+			\{{#ifvalue ../couponDetailInfo.isUse value=false}} \{{repositoryButtonText}} \{{/ifvalue}}
+			</button>
+		</div>
+		\{{/each}}
+		\{{/iflarger}}
+		
+		<div class="coupon_info_area">
+			\{{#iflarger this.benefitInfo.length value=0}}
+			<h3 class="sub_title">상세정보</h3>
+			<ul class="detail_info_lists">
+				\{{#each this.benefitInfo}}
+				<li class="detail_info_list">
+					<div class="title">\{{nftBenefitName}}</div>
+					<div class="dsc">\{{nftBenefitDesc}}</div>
+				</li>
+				\{{/each}}
+			</ul>
+			\{{/iflarger}}
+			\{{#ifvalue this.couponDetailInfo.etcDescImgSettingYn value='Y'}}
+			<div class="img_area">
+				<img src="\{{this.couponDetailInfo.etcDescImgUrl}}" class="c_img" alt="">
+			</div>
+			\{{/ifvalue}}
+		</div>
+		
+		<!-- //coupon_serial_area -->
+		</script>
+		<!-- //coupon_btn -->
+	</main>
+</div>
+<!-- 공통 팝업 -->
+{{> stamp-common-popup }}
+<!-- //공통 팝업 -->

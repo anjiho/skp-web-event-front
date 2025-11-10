@@ -1,0 +1,89 @@
+---
+layout: default-stamp.hbs
+title: 쿠폰 보관함
+jsfile:
+- pages/stamp/coupon-list
+- pages/web-event/ocb
+---
+<div id="wrap" class="wrap">
+		<!-- header -->
+	<header id="header" class="header">
+		<button type="button" class="btn_back" onclick="javascript:is.historyBack()">
+			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" style=""> <!-- [D] {pan-custom} 버튼 색 수정 시 fill의 값을 수정 -->
+				<path fill-rule="evenodd" clip-rule="evenodd" d="M14.1176 18.1777L20.975 11.5777L19.575 10.1777L11.575 18.1777L19.575 26.1777L20.975 24.7777L14.1176 18.1777Z"/>
+			</svg>
+			<span class="g_ir">이전 페이지</span>
+		</button>
+	</header>
+	<!-- //header -->
+
+	<!-- [D] .content 에 페이지별 클래스 적용 .*_page -->
+	<main class="content coupon_page">
+		<!-- page_header -->
+		<div class="page_header">
+			<h2 class="page_heading">
+				쿠폰 보관함
+			</h2>
+			<p class="heading_dsc" style="display: none;">쿠폰을 눌러서 사용해보세요.</p>
+		</div>
+		<!-- //page_header -->
+
+        <div class="c_guide" style="display: none;">
+			<span class="ico_none"></span>
+			<p class="guide_dsc">쿠폰 당첨 이력이 없습니다.</p>
+		</div>
+
+		<!-- coupon_lists -->
+		<ul class="coupon_lists" id="couponListsUl" style="display: none;">
+            <script id="couponListsUlTemplate" type="text/x-handlebars-template">
+            \{{#each this}}
+            <li class="coupon_list">
+                <!-- OCB쿠폰 -->
+                \{{#if (isNotNull this.ocbCouponId)}}
+                <a href="javascript:ocbApp.goOcbPage('couponDetail', \{{this.ocbCouponId}});" class="block_link"><img src="\{{this.ocbCouponImgUrl}}" alt="\{{this.arEventNftCouponInfoEntity.productName}}"></a>
+                \{{/if}}
+                <!-- OCB쿠폰 -->
+                <!-- AR쿠폰 -->
+				\{{#ifvalue this.isUse value=false}}
+                <a href="javascript:$.goCouponDetail(\{{id}});" class="block_link"><img src="\{{this.arEventNftCouponInfoEntity.stpPanCouponActiveUrl}}" alt="\{{this.arEventNftCouponInfoEntity.productName}}">
+                    {{!-- <em class="completed">수령완료</em> --}}
+                </a>
+				\{{/ifvalue}}
+				\{{#ifvalue this.isUse value=true}}
+                <a href="javascript:$.goCouponDetail(\{{id}});" class="block_link"><img src="\{{this.arEventNftCouponInfoEntity.stpPanCouponInActiveUrl}}" alt="\{{this.arEventNftCouponInfoEntity.productName}}">
+                    <em class="completed">수령완료</em>
+                </a>
+				\{{/ifvalue}}
+            </li>
+            \{{/each}}
+            </script>
+		</ul>
+        
+		<div class="coupon_list_btn" style="display: none;">
+			<button type="button" class="btn_expand">
+				<span class="txt">전체보기</span>
+			</button>
+		</div>
+		<!-- //coupon_lists -->
+
+		<!-- swiper_banner -->
+		<div class="swiper swiper_banner" id="bannerList">
+            <script id="bannerListUlTemplate" type="text/x-handlebars-template">
+            \{{#if (isNotNull this)}}
+			<div class="swiper-wrapper" id="bannerListDiv">
+            \{{#each this}}
+                <div class="swiper-slide">
+                    <a href="#none"  data-bannerid="\{{id}}" data-url="\{{bannerTargetUrl}}"><img src="\{{bannerImgUrl}}" alt=""></a>
+                </div>
+            \{{/each}}
+			</div>
+            \{{/if}}
+			<div class="swiper-pagination"></div>
+            </script>
+		</div>
+		<!-- //swiper_banner -->
+	</main>
+</div>
+<!-- 공통 팝업 -->
+{{> stamp-common-popup }}
+<!-- //공통 팝업 -->

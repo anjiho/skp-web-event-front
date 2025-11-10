@@ -1,0 +1,58 @@
+---
+layout: default-stamp.hbs
+title: 당첨 이력조회
+jsfile:
+- pages/stamp/winning-history
+- pages/web-event/ocb
+---
+
+<div id="wrap" class="wrap">
+		<!-- header -->
+	<header id="header" class="header">
+		<button type="button" class="btn_back" onclick="javascript:is.historyBack()">
+			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37">
+				<path fill-rule="evenodd" clip-rule="evenodd" d="M14.1176 18.1777L20.975 11.5777L19.575 10.1777L11.575 18.1777L19.575 26.1777L20.975 24.7777L14.1176 18.1777Z"/>
+			</svg>
+			<span class="g_ir">이전 페이지</span>
+		</button>
+	</header>
+	<!-- //header -->
+
+	<!-- [D] .content 에 페이지별 클래스 적용 .*_page -->
+	<main class="content coupon_page">
+		<!-- page_header -->
+		<div class="page_header">
+			<h2 class="page_heading">
+				당첨 이력조회
+			</h2>
+			<p class="heading_dsc">수령하지 않은 상품은 수령해주세요.</p>
+		</div>
+		<!-- //page_header -->
+
+        <div class="c_guide" style="display: none;">
+			<span class="ico_none"></span>
+			<p class="guide_dsc">당첨 이력이 없습니다.</p>
+		</div>
+
+		<!-- wining_lists -->
+		<ul class="wining_lists" id="winningListsUl" style="display: none;">
+        <script id="winningListsUlTemplate" type="text/x-handlebars-template">
+        \{{#each this}}
+		<li class="wining_list \{{#ifvalue this.isReceive value=true}} -receipt\{{/ifvalue}}" id="receipt-li-\{{this.giveAwayId}}">
+			<div class="wining_memo">
+				<strong class="title">\{{this.productName}}</strong>
+				<span class="date">\{{this.winningDate}}</span>
+			</div>
+			\{{#ifvalue this.winningType value='ETC'}}
+			<button type="button" id="receipt-btn-\{{this.giveAwayId}}" onclick="$.confirmReceiptGiveaway(\{{this.giveAwayId}});" class="btn_solid_primary -lg -square" data-giveaway-id="\{{this.giveAwayId}}" \{{#ifvalue this.isReceive value=true}} disabled \{{/ifvalue}}>\{{this.receiveStatusStr}}</button>
+			\{{/ifvalue}}
+		</li>
+        \{{/each}}
+        </script>
+		</ul>
+		<!-- //wining_lists -->
+	</main>
+</div>
+<!-- 공통 팝업 -->
+{{> stamp-common-popup }}
+<!-- //공통 팝업 -->

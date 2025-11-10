@@ -1,0 +1,255 @@
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.2s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+.slide-docent-enter-active,
+.slide-docent-leave-active {
+  transition: all 0.5s ease;
+}
+
+.slide-docent-enter-from,
+.slide-docent-leave-to {
+  opacity: 0;
+  transform: translateY(100%);
+}
+
+.slide-docent-leave-active {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  transform: translateY(-100%);
+}
+.slide-enter-active,
+.slide-leave-active {
+  transition: all 0.3s ease;
+}
+
+.slide-enter-from,
+.slide-leave-to {
+  opacity: 0;
+  transform: translateY(-100px);
+}
+.slide-x-enter-active,
+.slide-x-leave-active {
+  transition: all 0.2s ease;
+}
+
+.slide-x-enter-from {
+  opacity: 1;
+}
+.slide-x-leave-to {
+  /* transform: translateX(-100%); */
+  opacity: 0;
+}
+.slide-x-prev-enter-active,
+.slide-x-prev-leave-active {
+  transition: all 0.4s ease;
+}
+
+.slide-x-prev-enter-from {
+  opacity: 0;
+}
+.slide-x-prev-leave-to {
+  transform: translateX(100%);
+  opacity: 0;
+}
+
+.list-move,
+.list-enter-active,
+.list-leave-active {
+  transition: all 0.5s ease;
+}
+
+.list-enter-from,
+.list-leave-to {
+  transform: translateY(-10%);
+  opacity: 0;
+}
+
+.list-leave-active {
+  position: relative;
+}
+
+.play-enter-active,
+.play-leave-active {
+  transition: all 0.5s ease;
+}
+
+.play-enter-from,
+.play-leave-to {
+  opacity: 0;
+  transform: translateY(-10%);
+}
+
+.play-leave-active {
+  position: absolute;
+}
+
+.banner-move,
+.banner-enter-active,
+.banner-leave-active {
+  transition: all 0.5s ease;
+}
+
+.banner-enter-from,
+.banner-leave-to {
+  opacity: 0;
+  transform: translateX(100%);
+}
+
+.banner-leave-active {
+  transform: translateX(-100%);
+}
+
+@keyframes flash {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(0);
+  }
+
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+@keyframes ping-animation {
+  0% {
+    transform: scale(1);
+  }
+  75% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes pulse {
+  0% {
+    background-color: #e0e0e0;
+  }
+  50% {
+    background-color: #f5f5f5;
+  }
+  100% {
+    background-color: #e0e0e0;
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(70%);
+  }
+
+  100% {
+    transform: translateX(-70%);
+  }
+}
+
+@keyframes dot-bounce {
+  from {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  to {
+    transform: translateY(-8px);
+    opacity: 1;
+  }
+}
+
+@keyframes shake {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(-5px, 5px) rotate(-2deg);
+  }
+  50% {
+    transform: translate(5px, -5px) rotate(2deg);
+  }
+  75% {
+    transform: translate(5px, 5px) rotate(2deg);
+  }
+  100% {
+    transform: translate(-5px, -5px) rotate(-2deg);
+  }
+}
+
+@keyframes comboSuccess {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  20% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  60% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.combo-animation {
+  animation: comboSuccess 0.6s ease-out;
+}
+@keyframes missShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-5px);
+  }
+  40%,
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+.miss-animation {
+  animation: missShake 0.4s ease-in-out;
+}
+@keyframes game-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+@keyframes play-pulse {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1.1);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.25);
+    opacity: 0.7;
+  }
+}

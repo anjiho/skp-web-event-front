@@ -1,0 +1,151 @@
+---
+layout: default-event.hbs
+title: Play AR
+jsfile:
+- pages/web-event/main-preview
+---
+<div class="wrap">
+    <!-- header 영역  -->
+    <header class="moweb_header">
+        {{!-- <a href="#">&lt;</a> --}}
+        <div><span id="eventHeaderTitle"></span></div>
+    </header>
+    <!-- //header 영역 -->
+
+		<section>
+			<div class="event_wrap">
+
+				<!-- 기본 구성 -->
+                <!-- AR BG IMAGE 시작 -->
+				<div class="event_img">
+					<img id="arBgImage" src="" alt="">
+				</div>
+				<!-- AR BG IMAGE 끝 -->
+                <!-- AR 참여하기 버튼 시작 -->
+                <div class="event_btn start" id="arAttendBtnDiv">
+					<a href="#" id="attendBtn"></a>
+				</div>
+                <!-- AR 참여하기 버튼 끝 -->
+				<!-- // 기본 구성 -->
+
+				<!-- 확장  컴포넌트 -->
+				<div class="expand" id="expand" style="background:#fff;">
+                    <script id="eventHtmlTemplate" type="text/x-handlebars-template">
+                    \{{#each this}}
+                        <!-- 이미지 시작 -->
+                        \{{#ifvalue this.htmlType value='IMAGE'}}
+                            <div class="event_img">
+						        <img src="\{{this.htmlImageUrl}}" alt="">
+					        </div>
+                        \{{/ifvalue}}
+                        <!-- 이미지 끝 -->
+
+                        <!-- 버튼 시작 -->
+                        <div class="event_btn" style="
+                                                        
+                                                        \{{#ifvalue this.htmlButtonBgColorAssignType value='BASIC'}}background:#FFFFFF;\{{/ifvalue}}
+                                                        
+                                                        \{{#ifvalue this.htmlButtonBgColorAssignType value='ASSIGN'}}
+                                                            \{{#ifvalue this.htmlButtonBgColorInputType value='HEX'}}
+                                                                background: \{{this.htmlButtonBgColorHex}};
+                                                            \{{/ifvalue}}
+                                                            \{{#ifvalue this.htmlButtonBgColorInputType value='RGB'}}
+                                                                background: rgb(\{{this.htmlButtonBgColorRed}}, \{{this.htmlButtonBgColorGreen}}, \{{this.htmlButtonBgColorBlue}});
+                                                            \{{/ifvalue}}
+                                                        \{{/ifvalue}}
+                                                        
+                                                    ">
+                            <a href="" style="
+
+                                                        \{{#ifvalue this.htmlButtonType value='CONFIRM'}}
+                                                            \{{#ifvalue this.htmlButtonColorAssignType value='BASIC'}} background:#ff6315;\{{/ifvalue}}  
+                                                        \{{/ifvalue}}
+
+                                                        \{{#ifvalue this.htmlButtonColorAssignType value='BASIC'}} background:#405569;\{{/ifvalue}}  
+                                                        
+                                                        \{{#ifvalue this.htmlButtonColorAssignType value='ASSIGN'}}
+                                                            \{{#ifvalue this.htmlButtonColorInputType value='HEX'}}
+                                                                background: \{{this.htmlButtonColorHex}};
+                                                            \{{/ifvalue}}
+                                                            \{{#ifvalue this.htmlButtonColorInputType value='RGB'}}
+                                                                background: rgb(\{{this.htmlButtonColorRed}}, \{{this.htmlButtonColorGreen}}, \{{this.htmlButtonColorBlue}});
+                                                            \{{/ifvalue}}
+                                                        \{{/ifvalue}}
+                                                        
+
+                                                        \{{#ifvalue this.htmlButtonTextColorAssignType value='BASIC'}} color:#FFFFFF;\{{/ifvalue}}
+                                                        
+                                                        \{{#ifvalue this.htmlButtonTextColorAssignType value='ASSIGN'}}
+                                                            \{{#ifvalue this.htmlButtonTextColorInputType value='HEX'}}
+                                                                color: \{{this.htmlButtonTextColorHex}};
+                                                            \{{/ifvalue}}
+                                                            \{{#ifvalue this.htmlButtonTextColorInputType value='RGB'}}
+                                                                color: rgb(\{{this.htmlButtonTextColorRed}}, \{{this.htmlButtonTextColorGreen}}, \{{this.htmlButtonTextColorBlue}});
+                                                            \{{/ifvalue}}
+                                                        \{{/ifvalue}}
+                                "
+                                name = "\{{this.eventBtnName}}">  \{{this.htmlButtonText}} </a>
+                        </div>
+                        <!-- 버튼 끝 -->
+                        
+                        <!-- 카카오톡 공유하기 버튼 시작 -->
+                         \{{#ifvalue this.htmlType value='SHARE'}}
+                            <div class="share" style="background:#fff;">
+                                <img src="\{{this.htmlShareButtonImageUrl}}" id="shareImg" alt="카카오톡 공유하기">
+                            </div>
+                        \{{/ifvalue}}
+                        <!-- 카카오톡 공유하기 버튼 끝 -->
+
+                    \{{/each}}
+                    </script>
+				</div>
+				<!-- // 확장  컴포넌트 -->
+
+                <!-- footer -->
+                <div class="footer">
+                    <div class="logo">
+                        <img src="../resources/img/logo.png" alt="">
+                    </div>
+                    <div class="link">
+                        <a href="/web-event/event-terms.html">서비스이용약관</a>
+                        <a href="/web-event/event-privacy.html">개인정보처리방침</a>
+                        <a href="/web-event/event-location-terms.html">위치기반서비스이용약관</a>
+                    </div>
+                    <div class="txt">
+                        고객이용문의 playar_cs@skplanet.com<br>
+                        COPYRIGHT © 2021 SK Planet. ALL RIGHT RESERVED
+                    </div>
+                </div>
+                <!-- //footer -->
+			</div>
+            <!-- 동의 팝업  -->
+			<div class="layer_popup_agree">
+				<div class="loan_pop_wrap">
+					<div class="popup_contents">
+						<div class="loan_pop">
+							<span class="title">이벤트 참여 정보보호 동의 설정</span>
+							<a href="#" class="close">닫기</a>
+	
+							<ul class="agree_list">
+								<li>
+									<a href="#"><span>위치정보사업 및 위치기반서비스 약관 동의 <em>(필수)</em></span></a>
+								</li>
+							</ul>
+	
+							<p>
+								Web AR 참여 시 위치에 따른 이벤트 참여 가능 여부, AR
+								오브젝트 노출, 경품 당첨을 위해 위치정보 약관 동의가 
+								필요합니다.
+							</p>
+	
+						</div>
+					</div>
+	
+					<div class="btn">
+						<button class="confirm">동의하고 AR참여</button>
+					</div>
+				</div>
+			</div>
+			<!-- // 동의 팝업  -->
+        </section>
+</div>

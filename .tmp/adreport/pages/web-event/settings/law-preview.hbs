@@ -1,0 +1,29 @@
+---
+layout: default-event.hbs
+title: 시럽 이벤트
+jsfile: 
+- pages/web-event/settings/law-preview
+cssfile:
+---
+<div class="wrap">
+        <section id="lawSection">
+			<script id="lawResultTemplate" type="text/x-handlebars-template">
+			\{{{ this }}}
+        </script>
+        <section id="historySection" style="margin-left: 30px;">
+            <script id="lawHistoryTemplate" type="text/x-handlebars-template">
+                    \{{#each this}}
+                        <p style="text-align:justify">
+                            <span style="font-size:10pt">
+                                <span style="line-height:107%">
+                                    <span style="font-family:&quot;맑은 고딕&quot;,sans-serif">
+                                        <a style="color:blue;">\{{this.title}}</a>
+                                    </span>
+                                </span>
+                            </span>
+                        </p>
+                    \{{/each}}
+                </script>
+        </section>
+    </section>
+</div>

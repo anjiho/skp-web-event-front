@@ -1,0 +1,424 @@
+---
+layout: default-event.hbs
+title: 시럽 AR이벤트
+jsfile:
+- pages/web-event/main
+- pages/web-event/ocb
+---
+
+<div class="wrap">
+<!-- hidden -->
+<input type="hidden" id="resultCode">
+<input type="hidden" id="locationSettingYn">
+<input type="hidden" id="arAttendConditionCodeYn">
+<input type="hidden" id="pid" value="">
+<input type="hidden" id="isPasswordInput" value="false">
+<input type="hidden" id="kakaoShareTitle">
+<input type="hidden" id="kakaoShareThumbnailUrl">
+<input type="hidden" id="kakaoShareContents">
+<input type="hidden" id="contractStatus">
+<input type="hidden" id="attendCodeMisMatchMessage" value="">
+<input type="hidden" id="attendHourMisMessage" value="">
+<input type="hidden" id="locationMessageNotAttend" value="">
+<input type="hidden" id="locationMessageAttend" value="">
+<input type="hidden" id="locationMessagePopupYn" value="N">
+<input type="hidden" id="attendCodeWrongCnt" value="0">
+<input type="hidden" id="smsAuthCode" value="">
+
+
+<!-- // hidden -->
+    <!-- header 영역  -->
+    <header id="mowebHeader" class="moweb_header">
+        <div id="eventHeaderTitleDiv"><span id="eventHeaderTitle"></span></div>
+    </header>
+    <!-- //header 영역 -->
+
+    <section id="mainSection" style="display: none;">
+        {{!-- <input type="button" name="testBtn" value="test화면이동"/> --}}
+        <div class="event_wrap">
+            {{!-- <input type="button" value="경품입력 화면 팝업" id="giveAwayTestBtn"/> --}}
+            <!-- 기본 구성 -->
+            <!-- AR BG IMAGE 시작 -->
+            <div class="event_img">
+                <img id="arBgImage" src="" alt="">
+            </div>
+            <!-- AR BG IMAGE 끝 -->
+            <!-- AR 참여하기 버튼 시작 -->
+            <div class="event_btn start" id="arAttendBtnDiv">
+                <a href="#" id="attendBtn"></a>
+            </div>
+            <!-- AR 참여하기 버튼 끝 -->
+            <!-- // 기본 구성 -->
+
+            <!-- 확장  컴포넌트 -->
+            <div class="expand" id="expand" style="background:#fff;">
+                <script id="eventHtmlTemplate" type="text/x-handlebars-template">
+                \{{#each this}}
+                    <!-- 이미지 시작 -->
+                    \{{#ifvalue this.htmlType value='IMAGE'}}
+                        <div class="event_img">
+                            <img src="\{{this.htmlImageUrl}}" alt="">
+                        </div>
+                    \{{/ifvalue}}
+                    <!-- 이미지 끝 -->
+
+                    <!-- 버튼 시작 -->
+                    \{{#ifvalue this.htmlType value='BUTTON'}}
+
+                        <!-- 이동버튼 시작-->
+                        \{{#ifvalue this.htmlButtonType value='NORMAL'}}
+                        <div class="event_btn" style="
+                                                        
+                                                        \{{#ifvalue this.htmlButtonBgColorAssignType value='BASIC'}}background:#FFFFFF;\{{/ifvalue}}
+                                                        
+                                                        \{{#ifvalue this.htmlButtonBgColorAssignType value='ASSIGN'}}
+                                                            \{{#ifvalue this.htmlButtonBgColorInputType value='HEX'}}
+                                                                background: \{{this.htmlButtonBgColorHex}};
+                                                            \{{/ifvalue}}
+                                                            \{{#ifvalue this.htmlButtonBgColorInputType value='RGB'}}
+                                                                background: rgb(\{{this.htmlButtonBgColorRed}}, \{{this.htmlButtonBgColorGreen}}, \{{this.htmlButtonBgColorBlue}});
+                                                            \{{/ifvalue}}
+                                                        \{{/ifvalue}}
+                                                        
+                                                    ">
+                            <a href="\{{this.htmlButtonTargetUrl}}" class="main-html-button putPvLogBtn" data-log-num="1" data-log-page-id="/main" data-log-order="\{{this.htmlTypeSort}}" data-log-type="\{{htmlButtonType}}" style="
+                                                        
+                                                        \{{#ifvalue this.htmlButtonColorAssignType value='BASIC'}} background:#405569;\{{/ifvalue}}  
+                                                        
+                                                        \{{#ifvalue this.htmlButtonColorAssignType value='ASSIGN'}}
+                                                            \{{#ifvalue this.htmlButtonColorInputType value='HEX'}}
+                                                                background: \{{this.htmlButtonColorHex}};
+                                                            \{{/ifvalue}}
+                                                            \{{#ifvalue this.htmlButtonColorInputType value='RGB'}}
+                                                                background: rgb(\{{this.htmlButtonColorRed}}, \{{this.htmlButtonColorGreen}}, \{{this.htmlButtonColorBlue}});
+                                                            \{{/ifvalue}}
+                                                        \{{/ifvalue}}
+                                                        
+
+                                                        \{{#ifvalue this.htmlButtonTextColorAssignType value='BASIC'}} color:#FFFFFF;\{{/ifvalue}}
+                                                        
+                                                        \{{#ifvalue this.htmlButtonTextColorAssignType value='ASSIGN'}}
+                                                            \{{#ifvalue this.htmlButtonTextColorInputType value='HEX'}}
+                                                                color: \{{this.htmlButtonTextColorHex}};
+                                                            \{{/ifvalue}}
+                                                            \{{#ifvalue this.htmlButtonTextColorInputType value='RGB'}}
+                                                                color: rgb(\{{this.htmlButtonTextColorRed}}, \{{this.htmlButtonTextColorGreen}}, \{{this.htmlButtonTextColorBlue}});
+                                                            \{{/ifvalue}}
+                                                        \{{/ifvalue}}
+                                ">
+                                            \{{this.htmlButtonText}}</a>
+                        </div>
+                        \{{/ifvalue}}
+                        <!-- 이동버튼 끝 -->
+
+                        <!-- 당첨확인버튼 시작 -->
+                        \{{#ifvalue this.htmlButtonType value='CONFIRM'}}
+                        <div class="event_btn" style="
+                                                        \{{#ifvalue this.htmlButtonBgColorAssignType value='BASIC'}}background:#FFFFFF;\{{/ifvalue}}
+                                                        \{{#ifvalue this.htmlButtonBgColorAssignType value='ASSIGN'}}
+                                                            \{{#ifvalue this.htmlButtonBgColorInputType value='HEX'}}
+                                                                background: \{{this.htmlButtonBgColorHex}};
+                                                            \{{/ifvalue}}
+                                                            \{{#ifvalue this.htmlButtonBgColorInputType value='RGB'}}
+                                                                background: rgb(\{{this.htmlButtonBgColorRed}}, \{{this.htmlButtonBgColorGreen}}, \{{this.htmlButtonBgColorBlue}});
+                                                            \{{/ifvalue}}
+                                                        \{{/ifvalue}}
+                                                    ">
+                            <a href="javascript:void(0)" class="main-html-button putPvLogBtn" name="historyBtn" data-log-num="1" data-log-page-id="/main" data-log-order="\{{this.htmlTypeSort}}" data-log-type="\{{htmlButtonType}}" style="
+                                                                    \{{#ifvalue this.htmlButtonColorAssignType value='BASIC'}} background:#ff6315;\{{/ifvalue}}  
+                                                                    \{{#ifvalue this.htmlButtonColorAssignType value='ASSIGN'}}
+                                                                        \{{#ifvalue this.htmlButtonColorInputType value='HEX'}}
+                                                                            background: \{{this.htmlButtonColorHex}};
+                                                                        \{{/ifvalue}}
+                                                                        \{{#ifvalue this.htmlButtonColorInputType value='RGB'}}
+                                                                            background: rgb(\{{this.htmlButtonColorRed}}, \{{this.htmlButtonColorGreen}}, \{{this.htmlButtonColorBlue}});
+                                                                        \{{/ifvalue}}
+                                                                    \{{/ifvalue}}
+
+                                                                    
+                                                                    \{{#ifvalue this.htmlButtonTextColorAssignType value='BASIC'}} color:#FFFFFF;\{{/ifvalue}}
+                                                                    \{{#ifvalue this.htmlButtonTextColorAssignType value='ASSIGN'}}
+                                                                    \{{#ifvalue this.htmlButtonTextColorInputType value='HEX'}}
+                                                                        color: \{{this.htmlButtonTextColorHex}};
+                                                                    \{{/ifvalue}}
+                                                                    \{{#ifvalue this.htmlButtonTextColorInputType value='RGB'}}
+                                                                        color: rgb(\{{this.htmlButtonTextColorRed}}, \{{this.htmlButtonTextColorGreen}}, \{{this.htmlButtonTextColorBlue}});
+                                                                        \{{/ifvalue}}
+                                                                    \{{/ifvalue}}
+                            ">
+                                            \{{this.htmlButtonText}}</a>
+                        </div>
+                        \{{/ifvalue}}
+                        <!-- 당첨확인버튼 끝  -->
+
+                        <!-- NFT보관함버튼 시작-->
+                        \{{#ifvalue this.htmlButtonType value='NFTREPO'}}
+                        <div class="event_btn" style="
+                                                        
+                                                        \{{#ifvalue this.htmlButtonBgColorAssignType value='BASIC'}}background:#FFFFFF;\{{/ifvalue}}
+                                                        
+                                                        \{{#ifvalue this.htmlButtonBgColorAssignType value='ASSIGN'}}
+                                                            \{{#ifvalue this.htmlButtonBgColorInputType value='HEX'}}
+                                                                background: \{{this.htmlButtonBgColorHex}};
+                                                            \{{/ifvalue}}
+                                                            \{{#ifvalue this.htmlButtonBgColorInputType value='RGB'}}
+                                                                background: rgb(\{{this.htmlButtonBgColorRed}}, \{{this.htmlButtonBgColorGreen}}, \{{this.htmlButtonBgColorBlue}});
+                                                            \{{/ifvalue}}
+                                                        \{{/ifvalue}}
+                                                        
+                                                    ">
+                            <a href="#" class="main-html-button putPvLogBtn" name="nftHistoryBtn" data-log-num="1" data-log-page-id="/main" data-log-order="\{{this.htmlTypeSort}}" data-log-type="\{{htmlButtonType}}" style="
+                                                        
+                                                        \{{#ifvalue this.htmlButtonColorAssignType value='BASIC'}} background:#405569;\{{/ifvalue}}  
+                                                        
+                                                        \{{#ifvalue this.htmlButtonColorAssignType value='ASSIGN'}}
+                                                            \{{#ifvalue this.htmlButtonColorInputType value='HEX'}}
+                                                                background: \{{this.htmlButtonColorHex}};
+                                                            \{{/ifvalue}}
+                                                            \{{#ifvalue this.htmlButtonColorInputType value='RGB'}}
+                                                                background: rgb(\{{this.htmlButtonColorRed}}, \{{this.htmlButtonColorGreen}}, \{{this.htmlButtonColorBlue}});
+                                                            \{{/ifvalue}}
+                                                        \{{/ifvalue}}
+                                                        
+
+                                                        \{{#ifvalue this.htmlButtonTextColorAssignType value='BASIC'}} color:#FFFFFF;\{{/ifvalue}}
+                                                        
+                                                        \{{#ifvalue this.htmlButtonTextColorAssignType value='ASSIGN'}}
+                                                            \{{#ifvalue this.htmlButtonTextColorInputType value='HEX'}}
+                                                                color: \{{this.htmlButtonTextColorHex}};
+                                                            \{{/ifvalue}}
+                                                            \{{#ifvalue this.htmlButtonTextColorInputType value='RGB'}}
+                                                                color: rgb(\{{this.htmlButtonTextColorRed}}, \{{this.htmlButtonTextColorGreen}}, \{{this.htmlButtonTextColorBlue}});
+                                                            \{{/ifvalue}}
+                                                        \{{/ifvalue}}
+                                ">
+                                            \{{this.htmlButtonText}}</a>
+                        </div>
+                        \{{/ifvalue}}
+                        <!-- NFT보관함버튼 끝 -->
+
+                        <!-- 쿠폰 보관함버튼 시작-->
+                        \{{#ifvalue this.htmlButtonType value='CPREPO'}}
+                        <div class="event_btn customCouponBoxArea" style="
+                                                        
+                                                        \{{#ifvalue this.htmlButtonBgColorAssignType value='BASIC'}}background:#FFFFFF;\{{/ifvalue}}
+                                                        
+                                                        \{{#ifvalue this.htmlButtonBgColorAssignType value='ASSIGN'}}
+                                                            \{{#ifvalue this.htmlButtonBgColorInputType value='HEX'}}
+                                                                background: \{{this.htmlButtonBgColorHex}};
+                                                            \{{/ifvalue}}
+                                                            \{{#ifvalue this.htmlButtonBgColorInputType value='RGB'}}
+                                                                background: rgb(\{{this.htmlButtonBgColorRed}}, \{{this.htmlButtonBgColorGreen}}, \{{this.htmlButtonBgColorBlue}});
+                                                            \{{/ifvalue}}
+                                                        \{{/ifvalue}}
+                                                        
+                                                    ">
+                            <a href="#" class="main-html-button customCouponBoxBtn putPvLogBtn" name="couponHistoryBtn" data-log-num="1" data-log-page-id="/main" data-log-order="\{{this.htmlTypeSort}}" data-log-type="\{{htmlButtonType}}" style="
+                                                        
+                                                        \{{#ifvalue this.htmlButtonColorAssignType value='BASIC'}} background:#405569;\{{/ifvalue}}  
+                                                        
+                                                        \{{#ifvalue this.htmlButtonColorAssignType value='ASSIGN'}}
+                                                            \{{#ifvalue this.htmlButtonColorInputType value='HEX'}}
+                                                                background: \{{this.htmlButtonColorHex}};
+                                                            \{{/ifvalue}}
+                                                            \{{#ifvalue this.htmlButtonColorInputType value='RGB'}}
+                                                                background: rgb(\{{this.htmlButtonColorRed}}, \{{this.htmlButtonColorGreen}}, \{{this.htmlButtonColorBlue}});
+                                                            \{{/ifvalue}}
+                                                        \{{/ifvalue}}
+                                                        
+
+                                                        \{{#ifvalue this.htmlButtonTextColorAssignType value='BASIC'}} color:#FFFFFF;\{{/ifvalue}}
+                                                        
+                                                        \{{#ifvalue this.htmlButtonTextColorAssignType value='ASSIGN'}}
+                                                            \{{#ifvalue this.htmlButtonTextColorInputType value='HEX'}}
+                                                                color: \{{this.htmlButtonTextColorHex}};
+                                                            \{{/ifvalue}}
+                                                            \{{#ifvalue this.htmlButtonTextColorInputType value='RGB'}}
+                                                                color: rgb(\{{this.htmlButtonTextColorRed}}, \{{this.htmlButtonTextColorGreen}}, \{{this.htmlButtonTextColorBlue}});
+                                                            \{{/ifvalue}}
+                                                        \{{/ifvalue}}
+                                ">
+                                            \{{this.htmlButtonText}}</a>
+                        </div>
+                        \{{/ifvalue}}
+                        <!-- 쿠폰 보관함버튼 끝 -->
+
+                        <!-- 사진 보관함버튼 시작-->
+                        \{{#ifvalue this.htmlButtonType value='PHOTOREPO'}}
+                        <div class="event_btn" style="
+                                                        
+                                                        \{{#ifvalue this.htmlButtonBgColorAssignType value='BASIC'}}background:#FFFFFF;\{{/ifvalue}}
+                                                        
+                                                        \{{#ifvalue this.htmlButtonBgColorAssignType value='ASSIGN'}}
+                                                            \{{#ifvalue this.htmlButtonBgColorInputType value='HEX'}}
+                                                                background: \{{this.htmlButtonBgColorHex}};
+                                                            \{{/ifvalue}}
+                                                            \{{#ifvalue this.htmlButtonBgColorInputType value='RGB'}}
+                                                                background: rgb(\{{this.htmlButtonBgColorRed}}, \{{this.htmlButtonBgColorGreen}}, \{{this.htmlButtonBgColorBlue}});
+                                                            \{{/ifvalue}}
+                                                        \{{/ifvalue}}
+                                                        
+                                                    ">
+                            <a href="#" class="main-html-button putPvLogBtn" name="photoRepositoryBtn" data-log-num="1" data-log-page-id="/main" data-log-order="\{{this.htmlTypeSort}}" data-log-type="\{{htmlButtonType}}"style="
+                                                        
+                                                        \{{#ifvalue this.htmlButtonColorAssignType value='BASIC'}} background:#405569;\{{/ifvalue}}  
+                                                        
+                                                        \{{#ifvalue this.htmlButtonColorAssignType value='ASSIGN'}}
+                                                            \{{#ifvalue this.htmlButtonColorInputType value='HEX'}}
+                                                                background: \{{this.htmlButtonColorHex}};
+                                                            \{{/ifvalue}}
+                                                            \{{#ifvalue this.htmlButtonColorInputType value='RGB'}}
+                                                                background: rgb(\{{this.htmlButtonColorRed}}, \{{this.htmlButtonColorGreen}}, \{{this.htmlButtonColorBlue}});
+                                                            \{{/ifvalue}}
+                                                        \{{/ifvalue}}
+                                                        
+
+                                                        \{{#ifvalue this.htmlButtonTextColorAssignType value='BASIC'}} color:#FFFFFF;\{{/ifvalue}}
+                                                        
+                                                        \{{#ifvalue this.htmlButtonTextColorAssignType value='ASSIGN'}}
+                                                            \{{#ifvalue this.htmlButtonTextColorInputType value='HEX'}}
+                                                                color: \{{this.htmlButtonTextColorHex}};
+                                                            \{{/ifvalue}}
+                                                            \{{#ifvalue this.htmlButtonTextColorInputType value='RGB'}}
+                                                                color: rgb(\{{this.htmlButtonTextColorRed}}, \{{this.htmlButtonTextColorGreen}}, \{{this.htmlButtonTextColorBlue}});
+                                                            \{{/ifvalue}}
+                                                        \{{/ifvalue}}
+                                ">
+                                            \{{this.htmlButtonText}}</a>
+                        </div>
+                        \{{/ifvalue}}
+                        <!-- 사진 보관함버튼 끝 -->
+
+                        <!-- 쿠폰 보관함버튼 시작-->
+                        \{{#ifvalue this.htmlButtonType value='STMPAN'}}
+                        <div class="event_btn" style="
+                                                        
+                                                        \{{#ifvalue this.htmlButtonBgColorAssignType value='BASIC'}}background:#FFFFFF;\{{/ifvalue}}
+                                                        
+                                                        \{{#ifvalue this.htmlButtonBgColorAssignType value='ASSIGN'}}
+                                                            \{{#ifvalue this.htmlButtonBgColorInputType value='HEX'}}
+                                                                background: \{{this.htmlButtonBgColorHex}};
+                                                            \{{/ifvalue}}
+                                                            \{{#ifvalue this.htmlButtonBgColorInputType value='RGB'}}
+                                                                background: rgb(\{{this.htmlButtonBgColorRed}}, \{{this.htmlButtonBgColorGreen}}, \{{this.htmlButtonBgColorBlue}});
+                                                            \{{/ifvalue}}
+                                                        \{{/ifvalue}}
+                                                        
+                                                    ">
+                            <a href="#" class="main-html-button putPvLogBtn" name="stampanBtn" data-log-num="1" data-log-page-id="/main" data-log-order="\{{this.htmlTypeSort}}" data-log-type="\{{htmlButtonType}}" style="
+                                                        
+                                                        \{{#ifvalue this.htmlButtonColorAssignType value='BASIC'}} background:#405569;\{{/ifvalue}}  
+                                                        
+                                                        \{{#ifvalue this.htmlButtonColorAssignType value='ASSIGN'}}
+                                                            \{{#ifvalue this.htmlButtonColorInputType value='HEX'}}
+                                                                background: \{{this.htmlButtonColorHex}};
+                                                            \{{/ifvalue}}
+                                                            \{{#ifvalue this.htmlButtonColorInputType value='RGB'}}
+                                                                background: rgb(\{{this.htmlButtonColorRed}}, \{{this.htmlButtonColorGreen}}, \{{this.htmlButtonColorBlue}});
+                                                            \{{/ifvalue}}
+                                                        \{{/ifvalue}}
+                                                        
+
+                                                        \{{#ifvalue this.htmlButtonTextColorAssignType value='BASIC'}} color:#FFFFFF;\{{/ifvalue}}
+                                                        
+                                                        \{{#ifvalue this.htmlButtonTextColorAssignType value='ASSIGN'}}
+                                                            \{{#ifvalue this.htmlButtonTextColorInputType value='HEX'}}
+                                                                color: \{{this.htmlButtonTextColorHex}};
+                                                            \{{/ifvalue}}
+                                                            \{{#ifvalue this.htmlButtonTextColorInputType value='RGB'}}
+                                                                color: rgb(\{{this.htmlButtonTextColorRed}}, \{{this.htmlButtonTextColorGreen}}, \{{this.htmlButtonTextColorBlue}});
+                                                            \{{/ifvalue}}
+                                                        \{{/ifvalue}}
+                                ">
+                                            \{{this.htmlButtonText}}</a>
+                        </div>
+                        \{{/ifvalue}}
+                        <!-- 쿠폰 보관함버튼 끝 -->
+
+                        {{!-- <div class="event_btn" style="
+                                                        
+                                                        \{{#ifvalue this.htmlButtonBgColorAssignType value='BASIC'}}background:#FFFFFF;\{{/ifvalue}}
+                                                        
+                                                        \{{#ifvalue this.htmlButtonBgColorAssignType value='ASSIGN'}}
+                                                            \{{#ifvalue this.htmlButtonBgColorInputType value='HEX'}}
+                                                                background: \{{this.htmlButtonBgColorHex}};
+                                                            \{{/ifvalue}}
+                                                            \{{#ifvalue this.htmlButtonBgColorInputType value='RGB'}}
+                                                                background: rgb(\{{this.htmlButtonBgColorRed}}, \{{this.htmlButtonBgColorGreen}}, \{{this.htmlButtonBgColorBlue}});
+                                                            \{{/ifvalue}}
+                                                        \{{/ifvalue}}
+                                                        
+                                                    ">
+                            <a href="#" style="
+
+                                                        \{{#ifvalue this.htmlButtonType value='CONFIRM'}}
+                                                            \{{#ifvalue this.htmlButtonColorAssignType value='BASIC'}} background:#ff6315;\{{/ifvalue}}  
+                                                        \{{/ifvalue}}
+
+                                                        \{{#ifvalue this.htmlButtonColorAssignType value='BASIC'}} background:#405569;\{{/ifvalue}}  
+                                                        
+                                                        \{{#ifvalue this.htmlButtonColorAssignType value='ASSIGN'}}
+                                                            \{{#ifvalue this.htmlButtonColorInputType value='HEX'}}
+                                                                background: \{{this.htmlButtonColorHex}};
+                                                            \{{/ifvalue}}
+                                                            \{{#ifvalue this.htmlButtonColorInputType value='RGB'}}
+                                                                background: rgb(\{{this.htmlButtonColorRed}}, \{{this.htmlButtonColorGreen}}, \{{this.htmlButtonColorBlue}});
+                                                            \{{/ifvalue}}
+                                                        \{{/ifvalue}}
+                                                        
+
+                                                        \{{#ifvalue this.htmlButtonTextColorAssignType value='BASIC'}} color:#FFFFFF;\{{/ifvalue}}
+                                                        
+                                                        \{{#ifvalue this.htmlButtonTextColorAssignType value='ASSIGN'}}
+                                                            \{{#ifvalue this.htmlButtonTextColorInputType value='HEX'}}
+                                                                color: \{{this.htmlButtonTextColorHex}};
+                                                            \{{/ifvalue}}
+                                                            \{{#ifvalue this.htmlButtonTextColorInputType value='RGB'}}
+                                                                color: rgb(\{{this.htmlButtonTextColorRed}}, \{{this.htmlButtonTextColorGreen}}, \{{this.htmlButtonTextColorBlue}});
+                                                            \{{/ifvalue}}
+                                                        \{{/ifvalue}}
+                                "
+                                name = "\{{this.eventBtnName}}">  \{{this.htmlButtonText}} </a>
+                        </div> --}}
+
+                    \{{/ifvalue}}
+                    <!-- 버튼 끝 -->
+                    
+                    <!-- 카카오톡 공유하기 버튼 시작 -->
+                        \{{#ifvalue this.htmlType value='SHARE'}}
+                        <div class="share putPvLogBtn" data-log-num="2" data-log-page-id="/main" style="background:#fff;">
+                            <a id="shareImg">
+                                {{!-- 카카오톡 공유하기 --}}
+                                <img src="\{{this.htmlShareButtonImageUrl}}" alt="">
+                            </a>
+                        </div>
+                    \{{/ifvalue}}
+                    <!-- 카카오톡 공유하기 버튼 끝 -->
+                \{{/each}}
+                </script>
+            </div>
+            <!-- // 확장  컴포넌트 -->
+            <!-- footer -->
+            {{> event-footer }}
+            <!-- //footer -->
+        </div>
+    {{!-- <input type="button" value="포인트지급1" id="pointBtn1">
+    <input type="button" value="포인트지급2" id="pointBtn2">
+    <input type="button" value="포인트지급3" id="pointBtn3"> --}}
+    </section>
+
+    <section id="noAuthSection" style="display:none;">
+		<!-- div.ag-guide-box 서베이고 화면과 html 동일, img 태그에 inline으로 명시되어 있던 이미지 width는 css에서 처리하는 것으로 변경 -->
+		<div class="ag-guide-box">
+			<img src="../../resources/img/img_ag01.png"class="img-block" alt="">
+			<h1 data-string-key="SELF_CERTIFICATION_MSG">본인 인증하고<br><strong>할인 및 혜택 받으세요!</strong></h1>
+			<div class="sim-btn-module">
+				<button type="button" id="ocbAuthBtn" data-string-key="SELF_CERTIFICATION_TITLE">본인 인증하기</button>
+			</div>
+		</div>
+	</section>
+
+    <!-- 공통 팝업 -->
+    {{> common-popup }}
+    <!-- //공통 팝업 -->
+</div>

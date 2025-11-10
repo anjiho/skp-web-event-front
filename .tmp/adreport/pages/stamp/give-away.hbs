@@ -1,0 +1,153 @@
+---
+layout: default-stamp.hbs
+title: 경품 응모 정보 입력
+jsfile:
+- pages/stamp/give-away
+- pages/web-event/ocb
+---
+<div id="wrap" class="wrap">
+		<!-- header -->
+	<header id="header" class="header">
+		<button type="button" class="btn_close_page" id="giveAwayClose">
+			<span class="g_ir">이전 페이지</span>
+		</button>
+	</header>
+	<!-- //header -->
+
+	<!-- [D] .content 에 페이지별 클래스 적용 .*_page -->
+	<main class="content">
+		<!-- page_header -->
+		<div class="page_header">
+			<h2 class="page_heading">
+				경품 수령 정보 입력
+			</h2>
+			<p class="heading_dsc">경품 수령을 위해 다음 정보를 정확히 입력해 주세요.</p>
+		</div>
+		<!-- //page_header -->
+
+		<!-- form_area -->
+		<div class="form_area" id="giveAwayFormDiv">
+            <script id="giveAwayInputTemplate" type="text/x-handlebars-template">
+			<!-- [D] .form_floting + { 값 입력전 .-ready / 부적합 .invalid / focus 시 .-spot } -->
+            \{{#ifvalue this.deliveryNameYn value=true}}
+			<div class="form_floting -ready">
+				<label for="_userName" class="form_floting_title">이름</label>
+				<input type="text" title="이름 입력" name="inputName" id="name" class="input info" data-default-error-ment="이름이 입력되지 않았습니다.">
+			</div>
+			<!-- [D] .form_floting_msg + { 부적합 .invalid / 활성화시 .active } -->
+			<p class="form_floting_msg invalid" id="userNameMsg"></p>
+            \{{/ifvalue}}
+
+            \{{#ifvalue this.deliveryBirthYn value=true}}
+			<div class="form_floting -ready">
+				<label for="_userBirth" class="form_floting_title">생년월일 (숫자 8자리)</label>
+				<input type="text" title="생년월일 입력" name="inputName" id="memberBirth" class="input info only-number" maxlength="8" data-default-error-ment="생년월일이 입력되지 않았습니다.">
+			</div>
+			<p class="form_floting_msg invalid"></p>
+            \{{/ifvalue}}
+
+            \{{#ifvalue this.deliveryPhoneNumberYn value=true}}
+			<div class="form_floting -ready">
+				<label for="_userPhone" class="form_floting_title">휴대폰 번호 (숫자만 입력)</label>
+				<input type="text" title="휴대폰 번호 입력" name="inputName" id="phoneNumber" class="input info only-number" data-default-error-ment="휴대폰번호가 입력되지 않았습니다.">
+			</div>
+			<p class="form_floting_msg invalid"></p>
+            \{{/ifvalue}}
+
+            \{{#ifvalue this.deliveryAddressYn value=true}}
+            <div class="form_floting -ready">
+				<label for="_userPhone" class="form_floting_title">우편번호</label>
+				<input type="text" title="배송 주소 입력" name="inputName" id="zipCode" class="input info only-number" maxlength="5"  data-default-error-ment="우편번호가 입력되지 않았습니다." readonly>
+				<div class="input_side">
+					<button type="button" class="btn_solid_primary -square" id="zipCodeSearchBtn">조회</button>
+				</div>
+			</div>
+			<p class="form_floting_msg invalid" id="zipCodeMsg"></p>
+			<div class="form_floting -ready">
+				<label for="_userPhone" class="form_floting_title">주소</label>
+				<input type="text" title="배송 주소 입력" name="inputName" id="address" class="input info" data-default-error-ment="주소가 입력되지 않았습니다." readonly>
+			</div>
+			<p class="form_floting_msg invalid" id="addressMsg"></p>
+            <div class="form_floting -ready">
+				<label for="_userPhone" class="form_floting_title">상세주소</label>
+				<input type="text" title="배송 주소 상세 입력" name="inputName" id="addressDetail" class="input info" data-default-error-ment="상세주소가 입력되지 않았습니다.">
+			</div>
+			<p class="form_floting_msg invalid" id="addressDetailMsg"></p>
+            \{{/ifvalue}}
+            </script>
+		</div>
+		<!-- //form_area -->
+
+        <script id="giveAwayEtcInputTemplate" type="text/x-handlebars-template">
+        \{{#iflarger this.length value=0}}
+        \{{#each this}}
+        <div class="form_floting -ready">
+            <label for="_userPhone" class="form_floting_title">\{{this.fieldName}}</label>
+            <input type="text" title="" name="etcInput" id="etc_\{{id}}" class="input \{{#ifvalue fieldType value='INT'}}only-number\{{/ifvalue}} info" data-ar-event-winning-button-add-id=\{{id}} data-default-error-ment="\{{this.fieldName}}(이)가 입력되지 않았습니다.">
+        </div>
+        <p class="form_floting_msg invalid"></p>
+        \{{/each}}
+        \{{/iflarger}}
+        </script>
+
+		<!-- agree_term {admin 등록} -->
+		<div class="agree_term">
+			<h3 class="g_invisible">안내</h3>
+			<h4 class="term_title"><span class="txt_warning">(필수)</span> 개인정보 수집·이용 동의<br>SK플래닛㈜ 귀중 </h4>
+			<table class="term_table">
+			<colgroup>
+				<col style="width:33%;">
+				<col style="width:33%;">
+				<col style="width:auto;">
+			</colgroup>
+			<thead>
+				<tr>
+					<th scope="col">수집이용 목적</th>
+					<th scope="col">수집항목</th>
+					<th scope="col">보유, 이용기간</th>
+				</tr>
+			</thead>
+			<tbody>
+			<tr>
+				<td data-string-key="EVENT_INQUIRY_GUIDE">이벤트 응모, 경품 발송, 이벤트 관련 문의 응대</td>
+				<td class="personal_info_list"></td>
+				<td><strong class="f_size_lg">이벤트 종료 시점부터 60일 이후 파기 (단, 법정 보유기간 우선)</strong></td>
+			</tr>
+			<tr>
+				<td scope="col">이벤트 중복 당첨 방지</td>
+				<td scope="col">휴대폰번호</td>
+				<td scope="col"><strong class="f_size_lg">이벤트 중복 당첨 확인 후 즉시 파기</strong></td>
+			</tr>
+			</tbody>
+			</table>
+
+			<h4 class="term_title adminTermListArea" style="display: none;"><span class="txt_warning">(필수)</span> 개인정보 취급 위탁 동의</h4>
+			<ul class="term_lists adminTermListArea" id="termList" style="display: none;">
+                <script id="personalInfoAgreementTemplate" type="text/x-handlebars-template">
+                \{{#if (isNotNull this.informationProvisionConsignor)}}
+                <li class="term_list">\{{this.informationProvisionRecipient}}</li>
+                \{{/if}}
+                \{{#if (isNotNull this.informationProvisionConsignor)}}
+                <li class="term_list">\{{this.this.informationProvisionConsignor}}</li>
+                \{{/if}}
+                \{{#if (isNotNull this.informationProvisionPurposeUse)}}
+                <li class="term_list">\{{this.informationProvisionPurposeUse}}</li>
+                \{{/if}}
+                </script>
+			</ul>
+            <p class="term_spot" style="color:red;"><strong class="f_size_lg">※ 고객님께서는 동의 거부 권리가 있으며, 동의 거부 시 경품 수령이 불가합니다.</strong></p>
+		</div>
+		<!-- //agree_term {admin 등록} -->
+
+		<div class="btn_area">
+			<button type="button" class="btn_solid_primary -lg" id="giveAwaySaveBtn" disabled>동의하고 입력완료</button>
+		</div>
+
+	</main>
+</div>
+<!-- 공통 팝업 -->
+{{> stamp-common-popup }}
+<!-- //공통 팝업 -->
+<div id="layer" style="display:none;position:fixed;overflow:hidden;z-index:2;-webkit-overflow-scrolling:touch;">
+    <img src="//t1.daumcdn.net/postcode/resource/images/close.png" id="btnCloseLayer" style="cursor:pointer;position:absolute;right:-3px;top:-3px;z-index:1" alt="닫기 버튼">
+</div>

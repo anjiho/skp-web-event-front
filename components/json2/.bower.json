@@ -1,0 +1,13 @@
+{
+  "name": "json2",
+  "homepage": "https://github.com/douglascrockford/JSON-js",
+  "_release": "7e83f38a23",
+  "_resolution": {
+    "type": "branch",
+    "branch": "master",
+    "commit": "7e83f38a2312429fd4933169c1f6a27fd65e889c"
+  },
+  "_source": "https://github.com/douglascrockford/JSON-js.git",
+  "_target": "*",
+  "_originalSource": "json2"
+}

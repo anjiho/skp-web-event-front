@@ -1,0 +1,40 @@
+{
+  "name": "es6-shim",
+  "repo": "paulmillr/es6-shim",
+  "description": "ECMAScript 6 (Harmony) compatibility shims for legacy JavaScript engines",
+  "keywords": [
+    "ecmascript",
+    "harmony",
+    "es6",
+    "shim",
+    "promise",
+    "promises",
+    "setPrototypeOf",
+    "map",
+    "set",
+    "__proto__"
+  ],
+  "main": "es6-shim.js",
+  "scripts": [
+    "es6-shim.js"
+  ],
+  "dependencies": {},
+  "development": {},
+  "ignore": [
+    "**/.*",
+    "node_modules",
+    "components",
+    "test"
+  ],
+  "homepage": "https://github.com/paulmillr/es6-shim",
+  "version": "0.35.8",
+  "_release": "0.35.8",
+  "_resolution": {
+    "type": "version",
+    "tag": "0.35.8",
+    "commit": "eb6329bfc7f3ad32fa741b8efd7ee5b3fb351d4d"
+  },
+  "_source": "https://github.com/paulmillr/es6-shim.git",
+  "_target": "^0.35.1",
+  "_originalSource": "es6-shim"
+}

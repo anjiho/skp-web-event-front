@@ -1,0 +1,124 @@
+---
+layout: default-event.hbs
+title: Play AR
+jsfile:
+- pages/web-event/nft/nft-history
+- pages/web-event/ocb
+---
+
+<div class="wrap">
+
+    <!-- header 영역  -->
+    <header class="moweb_header" style="display: none;">
+        <a href="javascript:is.goMain();">&lt;</a>
+        <div><span></span></div>
+    </header>
+    <!-- //header 영역 -->
+<section id="nftHistorySection" style="display: none;">
+        <!-- 당첨 이력 조회 -->
+        <div class="nft_win_history">
+            <div class="history_wrap">
+                <div class="top">
+                    <span class="win_title">
+                        <span class="title_text_area1">즐거운 혜택이 생겨나는
+                        <span class="win_title_sub"></span>
+                        </span>
+                        <p class="title_text_area2"> 확인하기 위해서는 당첨/응모 시 입력한 정보를 입력해주세요.</p>
+                    </span>
+                    <div class="info_form">
+                        <ul>
+                            <!-- 전화번호 입력 비활성화-->
+                            <li id="phoneNumberLi" style="display: none;"><!-- 입력 활성화시 해당 li에 on class 추가 -->
+                                <span class="title"><a href="javascript:void(0);" id="searchTypeMent"></a></span>
+                                <div class="auth_number">			
+                                    <input type="text" class="contents_input" id="phoneNumber">
+                                </div>
+                            </li>
+                            {{!-- <li id="smsCodeLi" style="display: none">
+                                <span class="title"><a href="javascript:void(0);">인증코드입력</a></span>
+                                <div class="auth_number">
+                                    <input type="text" inputmode="numeric" class="contents_input" maxlength="6" id="smsCode">
+                                </div>
+                            </li> --}}
+                            <!-- // 전화번호 입력 비활성화 -->
+
+                             <!-- 당첨조회 비밀번호 비활성화-->
+<!--                             <li id="passwordLi" style="display: none;">&lt;!&ndash; 입력 활성화시 해당 li에 on class 추가 &ndash;&gt;-->
+<!--                                <span class="title"><a href="javascript:void(0);">당첨 조회 비밀번호</a></span>-->
+<!--                                <div class="auth_number">			-->
+<!--                                    <input type="password" class="contents_input" maxlength="20" id="password" autocomplete="off">-->
+<!--                                </div>-->
+<!--                            </li>-->
+                            <!-- // 전화번호 입력 비활성화 -->
+
+                        </ul>
+                    </div>
+                    <div class="btn">
+                        <a href="javascript:void(0);" id="nftHistorySearchBtn"></a>
+                    </div>
+                    <div class="btn" style="display: none" id="authSmsBtnDiv">
+                        <a href="javascript:void(0);" id="authSmsBtn" data-string-key="CERTIFICATION">인증하기</a>
+                    </div>
+                </div>
+                <!-- 당첨이력 없음 시작 -->
+                <div class="search_result" id="noDataDiv" style="display: none;">
+                    <span class="title" data-string-key="RESULT_INQUIRY">조회결과</span>
+                    <div class="empty">
+                        <p data-string-key="NO_WINNING_HISTORY">당첨 이력이 없습니다.</p>
+                    </div>
+                </div>
+                <!-- // 당첨이력 없음 끝 -->
+
+                <!-- 당첨이력 았을때 시작 -->
+                <div class="search_result" id="dataDiv" style="display: none;">
+                    <span class="title" data-string-key="RESULT_INQUIRY">조회결과</span>
+                    <script id="searchResultTemplate" type="text/x-handlebars-template">
+                    <ul id="dataUl">
+                    \{{#each this}}
+                        <li>
+                            <div>
+                                <span class="date">\{{this.createdDate}}</span>
+                                <span class="txt">\{{this.productName}} \{{#ifvalue this.subscriptionYn value='N'}} \{{getString 'PRIZE'}} \{{/ifvalue}}</span>
+                                                                
+                                \{{#ifvalue this.receiveStatusStr value='수령확인'}} <a id="btn1-@index" class="done2" value="\{{this.giveAwayId}}" data-give-away-id= "\{{this.giveAwayId}}">\{{getString 'RECEIPT'}}</a> \{{/ifvalue}}
+                                
+                                \{{#ifvalue this.receiveStatusStr value='수령완료'}} <a class="done">\{{getString 'RECEIVED'}}</a>\{{/ifvalue}}
+                                \{{#ifvalue this.receiveStatusStr value='당첨성공'}} <a class="done">\{{getString 'WINNING_SUCCESS'}}</a>\{{/ifvalue}}
+                                \{{#ifvalue this.receiveStatusStr value='당첨실패'}} <a class="done">\{{getString 'WINNING_FAIL'}}</a>\{{/ifvalue}}
+
+                                \{{#ifvalue this.receiveStatusStr value='응모중'}} <a >\{{getString 'APPLY_PROGRESS'}}</a> \{{/ifvalue}}
+                            </div>
+                            <!-- NFT -->
+                            \{{#ifvalue this.winningType value='NFT'}}
+                                {{!-- \{{#ifvalue this.isSubscriptionWinningPresentation value=true}} --}}
+                                    <div class="win_btn">
+                                        <a href="javascript:void(0);" id="nft">\{{getString 'CHECK_NFP_LOCKERS'}}</a>
+                                    </div>
+                                {{!-- \{{/ifvalue}} --}}
+                            \{{/ifvalue}}
+                            <!-- 쿠폰 -->
+                            \{{#ifvalue this.winningType value='NFTCP'}}
+                                {{!-- \{{#ifvalue this.isSubscriptionWinningPresentation value=true}} --}}
+                                    <div class="win_btn">
+                                        <a href="javascript:void(0);" id="coupon">\{{getString 'CHECK_COUPON_LOCKERS'}}</a>
+                                    </div>
+                                {{!-- \{{/ifvalue}} --}}
+                            \{{/ifvalue}}
+                            
+                        </li>
+                    \{{/each}}
+                    </ul>
+                    </script>
+                </div>
+                <!--  // 당첨이력 았을때 끝 -->
+
+            </div>
+        </div>
+        <!-- // 당첨 이력 조회 -->
+    </section>
+
+    <!-- 공통 팝업 -->
+    {{> common-popup }}
+    <!-- //공통 팝업 -->
+    
+</div>

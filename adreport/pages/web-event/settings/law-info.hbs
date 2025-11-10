@@ -1,0 +1,114 @@
+---
+layout: default-editor.hbs
+title: WEB-AR 약관및 개인정보 처리방침 목록 페이지
+jsfile:
+- pages/web-event/settings/law-info
+---
+<!-- container_wrap -->
+<div class="container_wrap" style="display: none;">
+    <!-- container -->	
+    <div id="container" class="container">
+        <!-- content wrap -->
+        <div class="content_wrap">
+            <div class="content">
+                <div class="statistics">
+                    <div class="content_top">
+                        <h1 class="title">WEB-AR 약관및 개인정보 처리방침 관리</h1>
+                    </div>
+                    
+                    <div class="statistics_wrap">
+                        <div class="statistics_wrap_sub">
+                            <!-- 조회 조건 -->
+                            <div class="sta_wrap">
+                                <div class="sta_tit_box">
+                                    <h2>조회조건</h2>
+                                    <!-- 기간 설정 -->
+                                    <div class="period_ctrl_box">
+                                        <div class="row">
+                                            <div class="item">
+                                                <div class="period">
+                                                    <div class="input_box">
+                                                        <span class="period_title">종류 선택</span>
+                                                        <div class="input_period">
+                                                            <label for="search_bottrain">기간설정</label>
+                                                            {{!-- <div class="input_wrap start_date"> --}}
+                                                                {{!-- <input type="text" class="period_date" id="datepicker" maxlength="8" title="조회일"> --}}
+                                                                <select id="selLawType" class="period_date" style="height: 35px; width:160px; text-align:center" onchange="$.searchLawType(this.value)">
+                                                                    <option value="ALL">전체</option>
+                                                                    <option value="TERMS">서비스이용약관</option>
+                                                                    <option value="PRIVACY">개인정보처리방침</option>
+                                                                </select>
+                                                            {{!-- </div> --}}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                {{!-- <button class="btn" id="searchBtn">검색</button> --}}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!--// 기간 설정 -->
+                                </div>
+                            </div>
+                            <!-- // 조회 조건 -->
+
+                            <div class="sta_wrap">
+                                <button class="btn" id="deleteBtn" onclick="$.delete();">삭제</button>
+                                <button class="btn" id="newBtn" onclick="$.goNewPage();">신규입력</button>
+                            </div>
+
+                            <div class="sta_wrap">
+                                <div class="tb_col_view" id="lawInfoListTableView">
+                                    <script id="lawInfoListTemplate" type="text/x-handlebars-template">
+                                        <table id="lawInfoListTable">
+                                            <colgroup>
+                                                <col width="5%">
+                                                <col width="5%">
+                                                <col width="20%">
+                                                <col width="20%">
+                                                <col width="20%">
+                                                <col width="20%">
+                                                <col width="10%">
+                                                <col width="10%">
+                                            </colgroup>
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col"><input type="checkbox" id="allChk" onclick="$.allCheck();"></th>
+                                                    <th scope="col">버전</th>
+                                                    <th scope="col">종류</th>
+                                                    <th scope="col">시작일</th>
+                                                    <th scope="col">종료일</th>
+                                                    <th scope="col">작성자</th>
+                                                    <th scope="col"></th>
+                                                    <th scope="col"></th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                \{{#each this}}
+                                                <tr>
+                                                    <td><input type="checkbox" name="chk" value="\{{this.idx}}"></td>
+                                                    <td>\{{this.version}}</td>
+                                                    \{{#ifvalue this.lawType value='TERMS'}}
+                                                        <td>서비스이용약관</td>
+                                                    \{{/ifvalue}}
+                                                    \{{#ifvalue this.lawType value='PRIVACY'}}
+                                                        <td>개인정보처리방침</td>
+                                                    \{{/ifvalue}}
+                                                    <td>\{{this.startDate}}</td>
+                                                    <td>\{{this.endDate}}</td>
+                                                    <td>\{{this.createdBy}}</td>
+                                                    <td><button class="btn" id="detailBtn" onclick="$.goEditorPage(\{{this.idx}});">수정하기</button></td>
+                                                    <td><button class="btn" id="viewBtn" onclick="$.goPreviewPage(\{{this.idx}}, '\{{this.lawType}}');">미리보기</button></td>
+                                                </tr>
+                                                \{{/each}}
+                                            </tbody>
+                                        </table>
+                                    </script>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

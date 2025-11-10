@@ -1,0 +1,117 @@
+---
+layout: default-stamp.hbs
+title: 시럽 스탬프 이벤트
+jsfile:
+- pages/stamp/main-preview
+---
+<input type="hidden" id="attendCodeWrongCnt" value="0">
+
+<div id="wrap" class="wrap allArea" style="display: none;">
+    <!-- header -->
+    <header id="header" class="header">
+        <h1 class="heading"></h1>
+    </header>
+    <!-- //header -->
+
+    <!-- [D] 페이지별 클래스 적용 .*_page -->
+    <main class="event_page eventArea" style=""> <!-- [D]{admin-custom} 배경색 -->
+        <div class="event_content">
+            <img class="c_img stpBgImgUrl" src="">
+        </div>
+
+        <!-- event_buttons / event_banners /event_notice -->
+        <div class="event_buttons">
+            <button type="button" class="btn_solid_primary -lg mainBtn" style="display:none;"></button> <!-- [D]{admin-custom} 텍스트컬러 / 배경컬러 -->
+        </div>
+
+        <!-- //event_buttons / event_banners /event_notice -->
+    </main>
+
+    <a href="#wrap" class="btn_go_top"><span class="g_ir">화면 최상단으로 이동</span></a>
+
+    <!-- [D] .content 에 페이지별 클래스 적용 .*_page -->
+    <main class="content blank_page readyArea" style="display:none;">
+        <!-- c_guide -->
+        <div class="c_guide">
+            <span class="ico_none not_done"></span>
+            <p class="guide_dsc">서비스 준비중입니다.</p>
+            <p class="guide_dsc_sub">잠시만 기다려 주세요.</p>
+        </div>
+        <!-- //c_guide -->
+    </main>
+
+    <!-- [D] .content 에 페이지별 클래스 적용 .*_page -->
+    <main class="content blank_page endArea" style="display: none;">
+        <!-- c_guide -->
+        <div class="c_guide">
+            <span class="ico_none not_service"></span>
+            <p class="guide_dsc">서비스가 종료되었습니다.</p>
+            <p class="guide_dsc_sub">
+                당첨 및 경품수령 관련 문의는<br>
+                <a href="mailto:playar_cs@skplanet.com" class="txt_primary">playar_cs@skplanet.com</a>으로 문의해주세요.
+            </p>
+        </div>
+        <!-- //c_guide -->
+    </main>
+
+    <!-- footer -->
+    <footer class="footer">
+        <p class="service_logo"><span class="g_ir">playAR</span></p>
+        <p class="footer_links">
+            <a href="#" class="footer_link">서비스이용약관</a>
+            <a href="#" class="footer_link txt_primary"><strong>개인정보처리방침</strong></a>
+            <a href="#" class="footer_link">위치기반서비스이용약관</a>
+        </p>
+        <p class="footer_contact">고객이용문의 playar_cs@skplanet.com</p>
+        <p class="copyright">&copy; 2021 SK Planet. ALL RIGHT RESERVED</p>
+    </footer>
+    <!-- //footer -->
+</div>
+
+<script id="eventHtmlTemplate" type="text/x-handlebars-template">
+    \{{#each this}}
+    \{{#ifvalue htmlType value='IMAGE'}}
+    <div class="event_notice">
+        <img src="\{{htmlImageUrl}}" class="c_img"> <!-- [D]{admin-custom} 전경이미지 -->
+    </div>
+    \{{/ifvalue}}
+
+    \{{#ifvalue htmlType value='BUTTON'}}
+    <div class="event_buttons">
+        <button type="button" class="btn_solid_primary -lg htmlButton"
+            style="background-color:\{{#ifvalue htmlButtonColorAssignType value='BASIC'}}#0000FF\{{/ifvalue}}
+            \{{#ifvalue htmlButtonColorAssignType value='ASSIGN'}}
+                \{{#ifvalue htmlButtonColorInputType value='HEX'}}\{{htmlButtonColorHex}}\{{/ifvalue}}
+                \{{#ifvalue htmlButtonColorInputType value='RGB'}}
+                    rgb(\{{htmlButtonColorRed}}, \{{htmlButtonColorGreen}}, \{{htmlButtonColorBlue}})
+                \{{/ifvalue}}
+            \{{/ifvalue}};
+            color:\{{#ifvalue htmlButtonTextColorAssignType value='BASIC'}} #FFFFFF;\{{/ifvalue}}
+            \{{#ifvalue htmlButtonTextColorAssignType value='ASSIGN'}}
+                \{{#ifvalue htmlButtonTextColorInputType value='HEX'}}
+                    \{{htmlButtonTextColorHex}};
+                \{{/ifvalue}}
+                \{{#ifvalue htmlButtonTextColorInputType value='RGB'}}
+                    rgb(\{{htmlButtonTextColorRed}}, \{{htmlButtonTextColorGreen}}, \{{htmlButtonTextColorBlue}});
+                \{{/ifvalue}}
+            \{{/ifvalue}};
+            "
+            data-html-type="\{{htmlType}}" data-html-button-type="\{{htmlButtonType}}"
+            data-html-button-target-url="\{{htmlButtonTargetUrl}}"
+            >\{{htmlButtonText}}</button>
+    </div>
+    \{{/ifvalue}}
+
+    \{{#ifvalue htmlType value='SHARE'}}
+    <div class="event_banners">
+        <img src="\{{htmlShareButtonImageUrl}}" class="c_img share" data-kakao-share-thumbnail-url="\{{kakaoShareThumbnailUrl}}" data-kakao-share-contents="\{{kakaoShareContents}}">
+    </div>
+    \{{/ifvalue}}
+
+    \{{/each}}
+</script>
+
+<!-- 공통 팝업 -->
+{{> stamp-common-popup }}
+<!-- //공통 팝업 -->
+

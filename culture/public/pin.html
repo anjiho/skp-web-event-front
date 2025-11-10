@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko" style="overflow-y: hidden">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <meta http-equiv="ScreenOrientation" content="autoRotate:disabled" />
+    <link rel="icon" href="<%= BASE_URL %>favicon.ico" />
+    <title><%= htmlWebpackPlugin.options.title %></title>
+    <script type="text/javascript" src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpClientId=vlxeoeccr1"></script>
+    <script type="module" src="https://unpkg.com/es-module-shims@latest"></script>
+    <script type="importmap-shim">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.169.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.169.0/examples/jsm/"
+        }
+      }
+    </script>
+
+    <script type="module-shim">
+      import * as THREE from 'three';
+      import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+      import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+      import { KTX2Loader} from 'three/addons/loaders/KTX2Loader.js';
+      import { EXRLoader } from 'three/addons/loaders/EXRLoader.js';
+      import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+      import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
+
+
+        window.THREE = THREE;
+        console.log(THREE);
+        window.GLTFLoader = GLTFLoader;
+        window.DRACOLoader = DRACOLoader;
+        window.KTX2Loader = KTX2Loader;
+        window.EXRLoader = EXRLoader;
+        window.MeshoptDecoder = MeshoptDecoder;
+        window.SkeletonUtils = SkeletonUtils;
+    </script>
+
+    <!-- Landing pages -->
+    <script src="//cdn.8thwall.com/web/landing-page/landing-page.js"></script>
+
+    <!-- VPS Coaching Overlay -->
+    <script src="//cdn.8thwall.com/web/coaching-overlay/coaching-overlay.js"></script>
+    <script src="//cdn.8thwall.com/web/xrextras/xrextras.js"></script>
+    <script
+      async
+      src="//apps.8thwall.com/xrweb?appKey=z3VFwsQAiWQMUz54UrpnKVDsp6eS9dm5HAwD2AOBbopBztF1HT684ePLBUeW8TRXQuk2vI"
+    ></script>
+    <script type="text/javascript" src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpClientId=vlxeoeccr1"></script>
+  </head>
+  <body>
+    <noscript>
+      <strong>
+        >We're sorry but <%= htmlWebpackPlugin.options.title %> doesn't work properly without JavaScript enabled. Please
+        enable it to continue.
+      </strong>
+    </noscript>
+    <div id="app"></div>
+    <!-- built files will be auto injected -->
+    <script src="https://webrtc.github.io/adapter/adapter-latest.js"></script>
+  </body>
+</html>

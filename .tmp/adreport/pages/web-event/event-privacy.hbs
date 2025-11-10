@@ -1,0 +1,36 @@
+﻿---
+layout: default-event.hbs
+title: 시럽 이벤트
+jsfile: 
+- pages/web-event/event-law
+cssfile:
+---
+<div class="wrap">
+
+		<section id="lawSection">
+			<script id="lawResultTemplate" type="text/x-handlebars-template">
+			\{{{ this }}}
+			</script>
+			<section id="historySection" style="margin-left: 30px;">
+				<script id="lawHistoryTemplate" type="text/x-handlebars-template">
+						\{{#each this}}
+							<p style="text-align:left">
+								<span style="font-size:10pt">
+									<span style="background-color:white">
+										<span style="font-family:&quot;맑은 고딕&quot;,sans-serif">
+											<u>
+												<a style="color:blue;" onclick="$.callLawDetail('\{{this.idx}}');">\{{this.title}}</a>
+											</u>
+										</span>
+									</span>
+								</span>
+							</p>
+						\{{/each}}
+					</script>
+			</section>
+		</section>
+
+		<!-- 공통 팝업 -->
+        {{> common-popup }}
+        <!-- //공통 팝업 -->
+	</div>

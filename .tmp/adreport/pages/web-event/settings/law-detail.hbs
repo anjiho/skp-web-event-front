@@ -1,0 +1,74 @@
+---
+layout: default-editor.hbs
+title: WEB-AR 약관및 개인정보 처리방침 수정 페이지
+jsfile:
+- pages/web-event/settings/law-detail
+---
+<div class="container_wrap">
+    <div id="container" class="container">
+        <div class="content_wrap">
+            <div class="content" style="margin-left: 500px;">
+                
+                <div class="statistics_wrap" style="width: 630px;">
+                
+                <!-- 기간 설정 -->
+                <div class="sta_wrap">
+                    <div class="period_ctrl_box" style="width: 580px;">
+                        <div class="row">
+                            <div class="item">
+                                <div class="period">
+                                    <div class="input_box">
+                                        <span class="period_title">버전</span>
+                                        <div class="input_period" id="version"></div>
+                                    </div>
+                                </div>
+
+                                <div class="period">
+                                    <div class="input_box">
+                                        <span class="period_title">시작일</span>
+                                        <div class="input_period">
+                                            <div class="input_wrap start_date">
+                                                <input type="text" class="period_date" id="datepicker" maxlength="8" title="조회일">
+                                                <!-- 캘린더 -->
+                                                <div class="popup_calendar hidden"><!-- 숨김시 hidden class 추가-->
+                                                </div>
+                                                <!-- // 캘린더 -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="period">
+                                    <div class="input_box">
+                                        <span class="period_title">종료일</span>
+                                        <div class="input_period">
+                                            <div class="input_wrap start_date">
+                                                <input type="text" class="period_date" id="datepicker2" maxlength="8" title="조회일">
+                                                <!-- 캘린더 -->
+                                                <div class="popup_calendar hidden"><!-- 숨김시 hidden class 추가-->
+                                                </div>
+                                                <!-- // 캘린더 -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                    <!--// 기간 설정 -->
+                <div class="sta_wrap">
+                    <div id="summernote"></div>
+                </div>
+                
+                <div class="sta_wrap">
+                    <button class="btn" onclick="$.saveLawInfo('save')">복사저장</button>
+                    <button class="btn" onclick="$.saveLawInfo('update')">수정</button>
+                </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

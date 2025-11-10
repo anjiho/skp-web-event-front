@@ -1,0 +1,25 @@
+{
+  "MESSAGE": {
+    "EXIT_MODAL_TEXT1": "AR을 종료하고ZH",
+    "EXIT_MODAL_TEXT2": "메인 페이지로 이동합니다.ZH",
+    "PHOTO_EXIT_MODAL_TEXT1": "結束AR拍照活",
+    "PHOTO_EXIT_MODAL_TEXT2": "動並返回主頁",
+    "LOADING": "AR準備中"
+  },
+  "BUTTON": {
+    "EXIT": "退出",
+    "CANCEL": "取消",
+    "BACK": "向後",
+    "SAVE": "儲存",
+    "SHARE": "分享"
+  },
+  "PHOTO": {
+    "TIMER": "計時器",
+    "BEAUTY": "美麗",
+    "BACKGROUND": "背景",
+    "EFFECT": "效果",
+    "CHARACTER": "角色",
+    "FILTER": "篩選",
+    "STICKER": "貼圖"
+  }
+}

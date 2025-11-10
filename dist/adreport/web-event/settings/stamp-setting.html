@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <meta http-equiv="CACHE-CONTROL" content="NO-CACHE">
+    <meta http-equiv="PRAGMA" content="NO-CACHE">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Play AR</title>
+    <link rel="shortcut icon" href="/resources/img/favicon.ico?timestamp=20250114_163222">
+    <link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <!-- build:css(./) /resources/css/web-event.admin.style.min.css -->
+    <link data="a" rel="stylesheet" href="/resources/css/web_ar_admin.css?timestamp=20250114_163222">
+    <!-- endbuild -->
+</head>
+<body>
+
+
+<!-- header 영역  -->
+<header class="moweb_header" style="margin:20px;">
+    <div><span id="eventHeaderTitle">스탬프 설정</span></div>
+</header>
+<!-- //header 영역 -->
+
+<section style="width: 100%;margin:20px;">
+    <div style="background-color:#D5D5D5; padding:10px; width: 80%;">
+        <div>KEY : &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input type="text" style="width: 500px; border:1px;" id="key" placeholder="이벤트 ID"></div>
+        <div style="margin-top:10px;">VALUE : &nbsp;&nbsp;<input type="text" style="width: 500px;" id="value"
+                                                     placeholder="엮을 모든 이벤트 ID (등록 Key 포함)"></div>
+    </div>
+    <div style="margin-top: 40px;">
+        <button type="button" style="width: 120px;height:30px; background-color:#D8BBA2;" id="search">조회</button>
+        <button type="button" style="width: 120px;height:30px; background-color:#9EBAD3;" id="add">등록</button>
+        <button type="button" style="width: 120px;height:30px; background-color:#CE9AC4; display: none;" id="update">수정</button>
+    </div>
+
+    <div style="margin-top: 50px;">
+        <b>[조회 설명]</b><br>
+        1) KEY : 조회할 eventId 를 입력하세요 (예 : <span style="color: blue;">000265</span>)<br>
+        2) 조회 버튼 사용법 : KEY 에 eventId 를 입력 후 조회 버튼 클릭시 VALUE 부분에 조회된 결과가 출력됩니다.<br>
+        <br>
+        <b>[등록 설명]</b><br>
+        1) KEY : 현재 설정할 eventId 를 입력하세요 (예 : <span style="color: blue;">000265</span>)<br>
+        2) VALUE : 엮을 모든 스탬프의 eventId 를 "<b>,</b>" -콤마- 를 구분자로 구분하여 입력하시고, 띄어쓰기 넣지 마세요.
+        <span style="color: red;">현재 설정하려는 이벤트 ID 도 포함</span>되어야 합니다. (예 : <span style="color: blue;">000265,000266,000267</span>)<br>
+        3) 등록 버튼 사용법 : KEY 와 VALUE 를 모두 입력 후 등록버튼을 눌러주세요. <br>
+        <br>
+
+        <b>[수정 설명]</b><br>
+        1) KEY : 현재 설정할 eventId 를 입력하세요 (예 : <span style="color: blue;">000265</span>)<br>
+        2) 조회 버튼을 눌러서 조회합니다. 조회 후 등록버튼이 수정버튼으로 변경됩니다.<br>
+        2) VALUE : 엮을 모든 스탬프의 eventId 를 "<b>,</b>" -콤마- 를 구분자로 구분하여 입력하고 필요한 사항 수정하시고, 띄어쓰기 넣지 마세요.
+        <span style="color: red;">현재 설정하려는 이벤트 ID 도 포함</span>되어야 합니다. (예 : <span style="color: blue;">000265,000266,000267</span>)<br>
+        3) 수정 버튼 사용법 : KEY 와 VALUE 를 모두 입력 후 수정 버튼을 눌러주세요. <br>
+        <br>
+
+        <br>
+        <b>[전체 등록 예시]</b><br>
+        예를 들어 설명합니다. <br>
+        000265, 000266, 000267 <- 3개의 이벤트를 스탬프로 엮고 싶다면.. 총 3번 등록해야됩니다. <br>
+        <br>
+        1) 첫번째 등록 <br>
+        KEY : 000265<br>
+        VALUE : 000265,000266,000267<br>
+        <br>
+        2) 두번째 등록<br>
+        KEY : 000266<br>
+        VALUE : 000265,000266,000267<br>
+        <br>
+        3) 세번째 등록<br>
+        KEY : 000267<br>
+        VALUE : 000265,000266,000267<br>
+
+    </div>
+</section>
+
+
+<!-- build:js(./) /resources/js/web-event.admin.script.min.js -->
+<script src="/resources/components/jquery/dist/jquery.js?timestamp=20250114_163222"></script>
+<script src="/resources/components/jquery-ui/ui/jquery-ui.js?timestamp=20250114_163222"></script>
+<script src="/resources/components/handlebars/handlebars.js?timestamp=20250114_163222"></script>
+<script src="/resources/components/jquery-form/jquery.form.js?timestamp=20250114_163222"></script>
+<script src="/resources/common/jstorage.js?timestamp=20250114_163222"></script>
+<script src="/resources/common/jquery-json/jquery-json.js?timestamp=20250114_163222"></script>
+<script src="/resources/js/pages/web-event/event-common.js?timestamp=20250114_163222"></script>
+<script src="/resources/common/util.js?timestamp=20250114_163222"></script>
+<!-- endbuild -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.13.2/jquery-ui.min.js"></script>
+    <script src="/resources/js/pages/web-event/settings/stamp-setting.js?timestamp=20250114_163222"></script>
+</body>
+</html>
